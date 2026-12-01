@@ -66,7 +66,7 @@ def tensor(a, device):
     return torch.as_tensor(a, device=device)
 
 
-def pretrain(net, x, m, vx, vm, args, seed):
+def pretrain(net, x, m, vx, vm, args, seed, *, window_mask=None, return_teacher=False):
     if not len(x) or not len(vx):
         raise ValueError('Honest train and validation runs required for representation learning')
     device = args.device
@@ -78,6 +78,8 @@ def pretrain(net, x, m, vx, vm, args, seed):
     rng = np.random.default_rng(seed)
     history, best, stale = [], float('inf'), 0
     best_state = copy.deepcopy(net.state_dict())
+    if return_teacher:
+        best_teacher = copy.deepcopy(teacher.state_dict())
 
     def objective(a, mask, training):
         z = net.latent(a, mask)
@@ -86,13 +88,16 @@ def pretrain(net, x, m, vx, vm, args, seed):
             per_run = residual.sum((1, 2))/mask.sum((1, 2)).clamp_min(1)
             return per_run.mean()
         # Predict masked teacher windows using a causal GRU over visible online latents.
-        if training:
+        if window_mask is not None:
+            hidden = window_mask(mask.any(-1), training)
+        elif training:
             hidden = torch.rand(z.shape[:2], device=device) < .25
         else:
             hidden = torch.zeros(z.shape[:2], dtype=torch.bool, device=device)
             hidden[:, 1::4] = True
-        hidden[:, 0] = False
-        hidden[:, -1] = True
+        if window_mask is None:
+            hidden[:, 0] = False
+            hidden[:, -1] = True
         predicted, _ = net.predictor(z.masked_fill(hidden[..., None], 0))
         with torch.no_grad():
             target = teacher(torch.cat([a, mask.float()], -1))
@@ -124,12 +129,17 @@ def pretrain(net, x, m, vx, vm, args, seed):
             print('  honest pretraining epoch', epoch+1, 'validation loss', round(value, 5), flush=True)
         if value < best-1e-4:
             best, stale, best_state = value, 0, copy.deepcopy(net.state_dict())
+            if return_teacher:
+                best_teacher = copy.deepcopy(teacher.state_dict())
         else:
             stale += 1
         if stale >= args.patience:
             break
     net.load_state_dict(best_state)
     net.cpu()
+    if return_teacher:
+        teacher.load_state_dict(best_teacher)
+        return history, teacher.cpu()
     return history
 
 

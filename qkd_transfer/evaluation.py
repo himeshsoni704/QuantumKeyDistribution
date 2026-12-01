@@ -46,14 +46,13 @@ def temperature_score(score, temperature):
     return expit(logit(np.clip(score, 1e-6, 1-1e-6))/temperature)
 
 
-def honest_threshold(scores, alpha):
+def honest_threshold(scores, alpha, *, upper_bound=1.):
     """Conformal order statistic, strict > decision; no target FAR guarantee."""
     if not 0 < alpha < 1 or not len(scores):
         raise ValueError('Need honest calibration runs and 0 < alpha < 1')
     scores = np.sort(np.asarray(scores))
     rank = math.ceil((len(scores)+1)*(1-alpha))
-    # Scores are bounded by 1. A threshold of 1 explicitly produces no alerts.
-    threshold = 1. if rank > len(scores) else float(scores[rank-1])
+    threshold = upper_bound if rank > len(scores) else float(scores[rank-1])
     return dict(threshold=threshold, honest_calibration_count=len(scores), rank=rank,
                 target_false_alarm_rate=alpha, insufficient_resolution=rank > len(scores),
                 guarantee_scope='Marginal source honest exchangeability only; no guarantee under target shift')
