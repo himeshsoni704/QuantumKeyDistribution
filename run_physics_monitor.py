@@ -24,16 +24,22 @@ def honest_rows(data, split):
     return ids[data.labels[ids] == 0]
 
 
-def classifier_scores(train_x, y, features):
+def classifier_scores(train_x, y, features, timings=None, name=None):
     valid = np.isfinite(train_x).all(1)
     if len(np.unique(y[valid])) != 2:
         raise ValueError("Both training classes need observations")
+    started = perf_counter()
     estimator = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced"))
     estimator.fit(train_x[valid], y[valid])
+    if timings is not None:
+        timings.append(dict(operation=f"{name}/fit", seconds=perf_counter()-started, sessions=int(valid.sum())))
+    started = perf_counter()
     result = np.full(len(features), np.nan)
     valid = np.isfinite(features).all(1)
     if valid.any():
         result[valid] = estimator.decision_function(features[valid])
+    if timings is not None:
+        timings.append(dict(operation=f"{name}/predict", seconds=perf_counter()-started, sessions=len(features)))
     return result
 
 
@@ -82,7 +88,7 @@ def overlap_control(alpha):
 class Benchmark:
     def __init__(self, data, args):
         self.data, self.args = data, args
-        self.metrics, self.predictions, self.attack = [], [], []
+        self.metrics, self.predictions, self.attack, self.calibration_scores, self.timings = [], [], [], [], []
         self.calibration_groups, self.few_shot_groups = {}, {}
         self.stress_ref, self.test = {}, {}
         for protocol, runs in data.items():
@@ -112,6 +118,10 @@ class Benchmark:
             }
             policy = (source, target, model, mode, budget)
             self.calibration_groups["/".join(map(str, policy))] = groups[supported].tolist()
+            policy_context = dict(zip(("source", "target", "model", "calibration", "budget"), policy))
+            if len(ref):
+                self.calibration_scores.append(pd.DataFrame(dict(**policy_context,
+                                                                group=groups[supported], score=ref)))
             for split, ids in self.test[target].items():
                 if not len(ids) or (mode == "stress_honest_target" and split != "stress"):
                     continue
@@ -157,18 +167,18 @@ class Benchmark:
 
     def run(self):
         references = {}
-        raw = {p: session_columns(d) for p, d in self.data.items()}
+        raw = self.timed_columns("raw_qber", None)
         protocol_reference = {p: fit_qber(d, honest_rows(d, "train"), overdispersion=True)
                               for p, d in self.data.items()}
-        protocol_columns = {p: session_columns(d, protocol_reference[p]) for p, d in self.data.items()}
+        protocol_columns = self.timed_columns("protocol_reference", protocol_reference)
         for source, data in self.data.items():
             print(f"Scoring from {source}", flush=True)
             train, honest = data.splits["train"], honest_rows(data, "train")
             binomial = fit_qber(data, honest)
             beta_binomial = protocol_reference[source]
             references[source] = {"binomial": asdict(binomial), "beta_binomial": asdict(beta_binomial)}
-            bin_columns = {p: session_columns(d, binomial) for p, d in self.data.items()}
-            beta_columns = {p: session_columns(d, beta_binomial) for p, d in self.data.items()}
+            bin_columns = self.timed_columns(f"{source}/binomial", dict.fromkeys(self.data, binomial))
+            beta_columns = self.timed_columns(f"{source}/beta_binomial", dict.fromkeys(self.data, beta_binomial))
             self.compare(source, "qber", {p: a[:, 0] for p, a in raw.items()})
             self.compare(source, "binomial_qber_tail", {p: a[:, 0] for p, a in bin_columns.items()})
             self.compare(source, "beta_binomial_qber_tail", {p: a[:, 0] for p, a in beta_columns.items()})
@@ -176,7 +186,8 @@ class Benchmark:
                 train_x, y = columns[source][train], data.binary[train]
                 # Fit once per source, then freeze the exact score for every target.
                 sizes = np.cumsum([len(v) for v in columns.values()])[:-1]
-                scores = classifier_scores(train_x, y, np.concatenate(list(columns.values())))
+                scores = classifier_scores(train_x, y, np.concatenate(list(columns.values())),
+                                           self.timings, f"{source}/{name}")
                 if name == "residual_logistic":
                     self.target_reference(source, protocol_columns, train_x, y)
                     if self.args.few_shot:
@@ -194,6 +205,15 @@ class Benchmark:
                 self.record(source, source, name, score, policies)
         self.pooled(raw, protocol_columns)
         return references
+
+    def timed_columns(self, name, references):
+        columns = {}
+        for protocol, data in self.data.items():
+            started = perf_counter()
+            columns[protocol] = session_columns(data, references[protocol] if references else None)
+            self.timings.append(dict(operation=f"{name}/{protocol}/features",
+                                     seconds=perf_counter()-started, sessions=len(data.labels)))
+        return columns
 
     def pooled(self, raw, residual):
         train = {p: d.splits["train"] for p, d in self.data.items()}
@@ -312,6 +332,8 @@ def main(argv=None):
     metrics.to_csv(out / "metrics.csv", index=False)
     pd.DataFrame(benchmark.attack).to_csv(out / "per_attack.csv", index=False)
     pd.concat(benchmark.predictions, ignore_index=True).to_csv(out / "predictions.csv.gz", index=False)
+    pd.concat(benchmark.calibration_scores, ignore_index=True).to_csv(out / "calibration_scores.csv.gz", index=False)
+    pd.DataFrame(benchmark.timings).to_csv(out / "timings.csv", index=False)
     calibration_deltas(metrics).to_csv(out / "calibration_deltas.csv", index=False)
     pd.DataFrame(overlap_control(args.alpha)).to_csv(out / "qber_overlap_control.csv", index=False)
     save_json(out / "manifest.json", dict(
