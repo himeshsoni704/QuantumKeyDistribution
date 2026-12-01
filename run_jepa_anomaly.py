@@ -13,6 +13,7 @@ from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from qkd_transfer.data import load_runs, sha256
 from qkd_transfer.evaluation import binomial_ci, honest_threshold, save_json
 from qkd_transfer.features import Preprocessor, features, summaries
+from qkd_transfer.masked_gan import fit_masked_gan, gan_scores
 from qkd_transfer.models import Network, batches, pretrain, seed_all
 
 
@@ -72,6 +73,46 @@ def forest_scores(x, train, args, seed):
     forest = IsolationForest(n_estimators=args.trees, random_state=seed, n_jobs=args.threads)
     forest.fit(x[train])
     return -forest.score_samples(x)
+
+
+def gan_arm(name, x, available, normalizer, train, val, args, seed, out, jepa=None):
+    print(f'Seed {seed}, {name}: honest-only GAN', flush=True)
+    values, valid = x, available
+    checkpoint = dict(input_mean=torch.as_tensor(normalizer.mean),
+                      input_std=torch.as_tensor(normalizer.std),
+                      input_features=normalizer.names, mask_fraction=args.mask_fraction)
+    if jepa is not None:
+        with torch.inference_mode():
+            values = np.concatenate([
+                jepa.latent(torch.as_tensor(x[ids], device=args.device),
+                            torch.as_tensor(available[ids], device=args.device)).cpu().numpy()
+                for ids in batches(len(x), args.batch_size)
+            ])
+        valid = np.broadcast_to(available.any(-1)[..., None], values.shape)
+        latent_names = [f'latent_{i}' for i in range(values.shape[-1])]
+        latent_norm = Preprocessor.fit(values[train], valid[train], normalizer.fit_groups,
+                                       latent_names)
+        values = latent_norm.transform(values, valid)
+        checkpoint.update(encoder=jepa.encoder.cpu().state_dict(),
+                          latent_mean=torch.as_tensor(latent_norm.mean),
+                          latent_std=torch.as_tensor(latent_norm.std))
+
+    def block_mask(valid_windows, generator, fraction):
+        return pretraining_mask(valid_windows, 'block', generator, fraction)
+
+    generator, discriminator, history = fit_masked_gan(
+        values, valid, available, train, val, args, seed, block_mask)
+    scores = gan_scores(generator, values, valid, available, args)
+    checkpoint.update(generator=generator.cpu().state_dict(),
+                      discriminator=discriminator.state_dict(),
+                      output_size=values.shape[-1], condition_size=values.shape[-1] + x.shape[-1] + 1)
+    directory = out / 'checkpoints' / f'seed_{seed}'
+    directory.mkdir(parents=True, exist_ok=True)
+    file = directory / f'{name}.pt'
+    temporary = file.with_suffix('.tmp')
+    torch.save(checkpoint, temporary)
+    temporary.replace(file)
+    return scores, history
 
 
 def evaluate(data, ids, score, threshold, family_names):
@@ -158,6 +199,10 @@ def run(args):
 
     for seed in args.seeds:
         scores = {'qber': qber_score, 'raw_isolation_forest': forest_scores(raw_summaries, train, args, seed)}
+        if args.gan:
+            name = 'gan_raw_inpainting'
+            scores[name], histories[f'{seed}/{name}'] = gan_arm(
+                name, x, available, normalizer, train, val, args, seed, out)
         for mode in args.masking:
             print(f'Seed {seed}, {mode} masking: honest-only JEPA', flush=True)
             seed_all(seed)
@@ -177,6 +222,10 @@ def run(args):
             embedding = jepa_features(net, teacher, x, available, args)
             scores[f'jepa_{mode}_prediction_error'] = embedding[:, -1]  # Session's 95th percentile.
             scores[f'jepa_{mode}_isolation_forest'] = forest_scores(embedding, train, args, seed)
+            if args.gan:
+                name = f'gan_jepa_{mode}_inpainting'
+                scores[name], histories[f'{seed}/{name}'] = gan_arm(
+                    name, x, available, normalizer, train, val, args, seed, out, jepa=net)
 
         for detector, score in scores.items():
             if not np.isfinite(score).all():
@@ -218,6 +267,8 @@ def main(argv=None):
     parser.add_argument('--alpha', type=float, default=.05)
     parser.add_argument('--seeds', nargs='+', type=int, default=[0, 1, 2, 3, 4])
     parser.add_argument('--epochs', type=int, default=100)
+    parser.add_argument('--gan', action='store_true', help='Also fit GANs on raw and frozen JEPA windows')
+    parser.add_argument('--gan-epochs', type=int, default=60)
     parser.add_argument('--patience', type=int, default=10)
     parser.add_argument('--batch-size', type=int, default=32)
     parser.add_argument('--lr', type=float, default=.001)
@@ -225,8 +276,8 @@ def main(argv=None):
     parser.add_argument('--trees', type=int, default=200)
     parser.add_argument('--device', choices=['cpu', 'cuda'], default='cuda' if torch.cuda.is_available() else 'cpu')
     args = parser.parse_args(argv)
-    if min(args.epochs, args.patience, args.batch_size, args.threads, args.trees) < 1:
-        parser.error('epochs, patience, batch size, threads and trees must be positive')
+    if min(args.epochs, args.gan_epochs, args.patience, args.batch_size, args.threads, args.trees) < 1:
+        parser.error('epoch limits, patience, batch size, threads and trees must be positive')
     if not (0 < args.alpha < 1 and 0 < args.mask_fraction < 1 and np.isfinite(args.lr) and args.lr > 0):
         parser.error('invalid alpha, mask fraction or learning rate')
     if len(set(args.masking)) != len(args.masking) or len(set(args.seeds)) != len(args.seeds):

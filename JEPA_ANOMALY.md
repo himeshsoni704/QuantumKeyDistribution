@@ -56,3 +56,29 @@ datasets.
 This measures departures from the observed honest distribution in the
 simulator. A signature that is indistinguishable from honest noise in the
 observed features is outside what this experiment can detect.
+
+## GAN comparison
+
+On `codex/qkd-jepa-gan`, add `--gan --masking block --gan-epochs 60` to
+run the two matched arms:
+
+- `gan_raw_inpainting` fills artificial block gaps in normalized QKD
+  measurements directly.
+- `gan_jepa_block_inpainting` fills the same gaps in normalized embeddings
+  from the frozen honest-only block-JEPA encoder.
+
+Both conditional GANs use the same architecture family, original availability
+indicators, block budget, honest train and validation sessions, and
+hyperparameters. A causal generator fills deliberately hidden observed windows.
+A discriminator learns to distinguish real from generated windows, and the
+generator also minimizes reconstruction error. The GAN does not choose blocks.
+The detector's score is the 95th percentile of observed-feature inpainting
+errors across eligible windows. The GAN weights selected by honest validation,
+input normalization, and the frozen encoder if used are saved in
+`checkpoints/seed_*/`. Calibration uses the same independent honest `cal_B`
+split as the other detectors.
+
+Compare the two GAN rows, block-JEPA prediction error, and QBER in `metrics.csv`
+on each split. Keep recall next to actual honest false alarms, especially for
+the shifted stress split. The GANs are trained only on honest data, so their
+scores do not identify an attack family.

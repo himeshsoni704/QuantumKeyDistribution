@@ -54,6 +54,33 @@ class AnomalyTests(unittest.TestCase):
             self.assertEqual(predictions.score.isna().sum(), 6)
             self.assertEqual(predictions.alerted.isna().sum(), 6)
 
+    def test_gan_arms_train_and_score_the_same_sessions(self):
+        data = fixture('e91')
+        raw, latent = 'gan_raw_inpainting', 'gan_jepa_block_inpainting'
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'gan'
+            with patch.object(runner, 'load_runs', return_value=data):
+                runner.main(['--data-root', '/unused', '--out', str(path), '--gan',
+                             '--masking', 'block', '--epochs', '2', '--gan-epochs', '2',
+                             '--seeds', '0', '--alpha', '.25', '--threads', '1',
+                             '--trees', '5', '--device', 'cpu'])
+            predictions = pd.read_csv(path / 'predictions.csv')
+            scores = predictions.pivot(index='group', columns='detector', values='score')
+            self.assertTrue(np.isfinite(scores[[raw, latent]]).all().all())
+            calibration = json.loads((path / 'calibration.json').read_text())
+            for row in calibration:
+                self.assertFalse(row['insufficient_resolution'])
+                self.assertEqual(row['honest_calibration_count'], 4)
+            history = json.loads((path / 'training_history.json').read_text())
+            for name in (raw, latent):
+                self.assertEqual(len(history[f'0/{name}']), 2)
+                self.assertTrue(np.isfinite(history[f'0/{name}'][0]['discriminator_loss']))
+                state = torch.load(path / 'checkpoints' / 'seed_0' / f'{name}.pt',
+                                   weights_only=True)
+                self.assertIn('generator', state)
+                self.assertIn('discriminator', state)
+                self.assertEqual('encoder' in state, name == latent)
+
 
 if __name__ == '__main__':
     unittest.main()
