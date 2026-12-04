@@ -1,3 +1,9 @@
+# Research-grade QKD notebook for code review and paper writing
+
+**Current canonical notebook:** [QKD_full_pipeline.ipynb](../QKD_full_pipeline.ipynb) (same content as [QKD_Paper_Review.ipynb](../QKD_Paper_Review.ipynb)). It contains 10 ordered research parts, 110 cells, original-code display and verbatim excerpts, all 22 historical CSVs, real recorded ML/DL and advanced-study analysis, separate historical pinned commands and paper claim boundaries. Start with [the practical paper-review guide](../audit/PAPER_REVIEW_GUIDE.md). Source-generated physics and models are NEVER rewritten in these notebook cells.
+
+**Validate syntax and recorded results:** `python audit/validate_paper_notebook.py`. This check is not full notebook execution or corrected-physics QKD replication. New runs require matching original data/config and explicit opt-in. The original Codex 38-cell notebook remains preserved on branch `codex/qkd-full-pipeline-notebook` and earlier audit checkpoints remain in Git history.
+
 # Reproducing the QKD experiments
 
 **Updated audit notebook (2026-12-04):** Use the expanded `QKD_full_pipeline.ipynb` on branch `audit/scientific-verification-20261204`. It now includes the original branch experiment atlas, all source-backed ML/DL and advanced research sections, historical evidence restrictions, exact pinned revision links, and `audit/validate_notebook.py`. The former `codex/qkd-full-pipeline-notebook` is the 38-cell **original** preserved for comparison; it is not the expanded audit edition. Missing original datasets/checkpoints still block full scientific replay.
