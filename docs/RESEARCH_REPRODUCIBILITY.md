@@ -1,15 +1,19 @@
 # Reproducing the QKD experiments
 
+**Updated audit notebook (2026-12-04):** Use the expanded `QKD_full_pipeline.ipynb` on branch `audit/scientific-verification-20261204`. It now includes the original branch experiment atlas, all source-backed ML/DL and advanced research sections, historical evidence restrictions, exact pinned revision links, and `audit/validate_notebook.py`. The former `codex/qkd-full-pipeline-notebook` is the 38-cell **original** preserved for comparison; it is not the expanded audit edition. Missing original datasets/checkpoints still block full scientific replay.
+
+
 Start with [QKD_full_pipeline.ipynb](../QKD_full_pipeline.ipynb). It follows the existing code paths from generation through analysis and explains what each comparison measures. These experiments measure detector behavior under the recorded assumptions of simulated BB84, BKM07 and E91 links.
 
 ## Clean execution
 
     git clone https://github.com/himeshsoni704/QuantumKeyDistribution.git
     cd QuantumKeyDistribution
-    git switch codex/qkd-full-pipeline-notebook
+    git switch audit/scientific-verification-20261204
     python3.12 -m venv .venv
     source .venv/bin/activate
     python -m pip install -r requirements-research-cpu.txt
+    python audit/validate_notebook.py
     python -m jupyter lab QKD_full_pipeline.ipynb
 
 Select the new environment as the kernel, then restart and run all cells. The notebook defaults to saved-results review. The CPU lock records the verification environment for Linux x86-64 and Python 3.12.14. The original requirements.txt records the earlier project environment. Exact replay of historical GPU training may require the original interpreter, hardware, library versions and saved configurations.
