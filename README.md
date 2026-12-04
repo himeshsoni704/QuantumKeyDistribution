@@ -1,5 +1,11 @@
 # QKD Eavesdropping Detection with Machine Learning
 
+## Research notebook and reproducibility
+
+Start with [the research notebook](QKD_full_pipeline.ipynb) for simulator generation, classical and deep learning, calibration, and experiment analysis. The [reproduction guide](docs/RESEARCH_REPRODUCIBILITY.md) lists audited legacy branches, the verified CPU environment, and the data required to reproduce each result.
+
+## Original project overview
+
 > **Pipeline note:** This README describes the original notebook/classical-ML study (`qkd_ml_v2.1.ipynb` and its legacy script lineage). The newer standalone deep-learning pipeline, feature-only dataset storage, and staged model workflow are documented in [QKD_PIPELINE_README.md](QKD_PIPELINE_README.md). The separate cross-protocol transfer study is documented in [TRANSFER_STUDY.md](TRANSFER_STUDY.md). Keep their output directories separate; do not treat results from different simulator versions as one dataset.
 
 
@@ -299,7 +305,7 @@ attribution.
 
 ## 9. Running the notebook
 
-Open `qkd_ml_v2.ipynb` and run top-to-bottom. Expect roughly 5-6 minutes
+Open `qkd_ml_v2.1.ipynb` and run top-to-bottom. Expect roughly 5-6 minutes
 total, dominated by Section 4's dataset generation and Section 6's
 hyperparameter tuning. `MPLBACKEND=Agg` is recommended for a headless/CI
 run (all plots are also saved to `plots/`). Generated datasets are written
