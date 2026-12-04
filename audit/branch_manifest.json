@@ -1,0 +1,3729 @@
+{
+  "generated_utc_date": "2026-12-04",
+  "scope": "Observed remote branch tips, not unpushed local branches or unavailable workstation files",
+  "starting_sha": "7e8146af100adc3f0d7f03e124265f8e98973fe4",
+  "branches": [
+    {
+      "branch": "claude/wonderful-meitner-16r3p0",
+      "commit": "bb540bcfe786398a48a8c1b2de3dc81eae1182c5",
+      "tree_truncated": false,
+      "tracked_file_count": 72,
+      "tracked_output_json": 0,
+      "tracked_output_predictions": 0,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 22,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "QuantumKeyDistribution_Draft2.ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "00c5fd03c2e0c4f5d9c384a4672f7b5f22992b96",
+          "size": 400708
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "e02ff01f5fa7c5e306d086ca9243d3aafdfb1fef",
+          "size": 19608
+        },
+        {
+          "path": "RUN_INSTRUCTIONS.md",
+          "blob_sha": "b22e318ce0ad8e5dd3a3e9e7c3601deb4eb1c3ac",
+          "size": 3443
+        },
+        {
+          "path": "changed.ipynb",
+          "blob_sha": "37d511b13bb0952c0b31158e12c4008d4b792177",
+          "size": 669580
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "06eacee953b0abc5a356d14810791c2352d3a376",
+          "size": 546478
+        },
+        {
+          "path": "push_results.sh",
+          "blob_sha": "aa161bc91b9162ba15ab64cd39ed2fd16b1c1f41",
+          "size": 802
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "requirements-lock.txt",
+          "blob_sha": "752cfab22801202b4188e8415febe59ecc8e96e1",
+          "size": 108
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run_bg.sh",
+          "blob_sha": "76e9c6ee487bf2b3a4071362378ab1f40d6b9492",
+          "size": 1716
+        },
+        {
+          "path": "run_quick_test.py",
+          "blob_sha": "5f4f9f9df004d7b1d7388d8db3c371cf2e1b64ca",
+          "size": 720
+        },
+        {
+          "path": "stop_bg.sh",
+          "blob_sha": "1129190f93d376affb0dd6145a39479a9ac0476f",
+          "size": 175
+        }
+      ]
+    },
+    {
+      "branch": "codex/bkm07-e91-confirmation",
+      "commit": "78ab8f8fa56b5263f90f54795b81f23a244e2c63",
+      "tree_truncated": false,
+      "tracked_file_count": 2840,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "a7fb9a236b5b28269ac70147d04f3d690104b54d",
+          "size": 5485
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8348c1d8320f18762c00b5e77e6d6dc88c343df5",
+          "size": 10911
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/bkm07-final-study",
+      "commit": "88a86dfc65e86f64ccd7e39168039fd93342ee3f",
+      "tree_truncated": false,
+      "tracked_file_count": 2855,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DETECTOR_SMOKE.md",
+          "blob_sha": "b8151c73cdac761319ab716b32e5bd4fa2d1fed3",
+          "size": 3266
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "PHYSICS_MONITOR.md",
+          "blob_sha": "20dc13ecb793a580cc6e092a2470b96fe62a94bb",
+          "size": 6618
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/acgan_replay.py",
+          "blob_sha": "88ec0460f8488bfb20417d25cc745d0985d44e81",
+          "size": 4909
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/detector_smoke.py",
+          "blob_sha": "379abb9afd77d0f3471ea12b47369ee144899f49",
+          "size": 6559
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/physics_monitor.py",
+          "blob_sha": "88d6de3df7fb8bbcd31174a9cd8e7881ff843a72",
+          "size": 6042
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_bkm07_final.py",
+          "blob_sha": "6edf35396abf2dbde1d87275bad180f36a451f56",
+          "size": 8122
+        },
+        {
+          "path": "run_detector_smoke.py",
+          "blob_sha": "726d13e433400c318537727b6ed822ded5be63c9",
+          "size": 11037
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_observation_collisions.py",
+          "blob_sha": "41fbf54f7ce7079909ff468bbab53c6514240a82",
+          "size": 7326
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_physics_monitor.py",
+          "blob_sha": "7d59e32407288adc45f2648873e75b4fea1aa5ed",
+          "size": 20400
+        },
+        {
+          "path": "run_physics_pilot.py",
+          "blob_sha": "5ded7d6ffd049cc67b1faca946030695a78df1af",
+          "size": 20670
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_physics_monitor.py",
+          "blob_sha": "b752321832ad49c2ee37ea0cb5f55b63113e6a65",
+          "size": 2282
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/bkm07-temporal-controls",
+      "commit": "d8c16325480ba7362f323f2bed844f603d15c95f",
+      "tree_truncated": false,
+      "tracked_file_count": 2856,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DETECTOR_SMOKE.md",
+          "blob_sha": "b8151c73cdac761319ab716b32e5bd4fa2d1fed3",
+          "size": 3266
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "PHYSICS_MONITOR.md",
+          "blob_sha": "20dc13ecb793a580cc6e092a2470b96fe62a94bb",
+          "size": 6618
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/acgan_replay.py",
+          "blob_sha": "88ec0460f8488bfb20417d25cc745d0985d44e81",
+          "size": 4909
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/detector_smoke.py",
+          "blob_sha": "379abb9afd77d0f3471ea12b47369ee144899f49",
+          "size": 6559
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/physics_monitor.py",
+          "blob_sha": "88d6de3df7fb8bbcd31174a9cd8e7881ff843a72",
+          "size": 6042
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_bkm07_final.py",
+          "blob_sha": "6edf35396abf2dbde1d87275bad180f36a451f56",
+          "size": 8122
+        },
+        {
+          "path": "run_ctrl_temporal.py",
+          "blob_sha": "37707bc859d763455dd46c54cc13f3fbaa5e9e87",
+          "size": 8054
+        },
+        {
+          "path": "run_detector_smoke.py",
+          "blob_sha": "726d13e433400c318537727b6ed822ded5be63c9",
+          "size": 11037
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_observation_collisions.py",
+          "blob_sha": "41fbf54f7ce7079909ff468bbab53c6514240a82",
+          "size": 7326
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_physics_monitor.py",
+          "blob_sha": "7d59e32407288adc45f2648873e75b4fea1aa5ed",
+          "size": 20400
+        },
+        {
+          "path": "run_physics_pilot.py",
+          "blob_sha": "5ded7d6ffd049cc67b1faca946030695a78df1af",
+          "size": 20670
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_physics_monitor.py",
+          "blob_sha": "b752321832ad49c2ee37ea0cb5f55b63113e6a65",
+          "size": 2282
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/qkd-detector-smoke",
+      "commit": "3c8714e1069fd055cfbda9fc7499521600527b8c",
+      "tree_truncated": false,
+      "tracked_file_count": 2847,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DETECTOR_SMOKE.md",
+          "blob_sha": "b8151c73cdac761319ab716b32e5bd4fa2d1fed3",
+          "size": 3266
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/detector_smoke.py",
+          "blob_sha": "379abb9afd77d0f3471ea12b47369ee144899f49",
+          "size": 6559
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_detector_smoke.py",
+          "blob_sha": "726d13e433400c318537727b6ed822ded5be63c9",
+          "size": 11037
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/qkd-full-pipeline-notebook",
+      "commit": "7e8146af100adc3f0d7f03e124265f8e98973fe4",
+      "tree_truncated": false,
+      "tracked_file_count": 2859,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DETECTOR_SMOKE.md",
+          "blob_sha": "b8151c73cdac761319ab716b32e5bd4fa2d1fed3",
+          "size": 3266
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "PHYSICS_MONITOR.md",
+          "blob_sha": "20dc13ecb793a580cc6e092a2470b96fe62a94bb",
+          "size": 6618
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QKD_full_pipeline.ipynb",
+          "blob_sha": "8ac08bb7469c74a7e04e05d97390fe45f10a4c1b",
+          "size": 141342
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "b1e6857d4b295504f31ab0c2c81c8a0e811d6a93",
+          "size": 19727
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/RESEARCH_REPRODUCIBILITY.md",
+          "blob_sha": "bc633e787b0503a28306aa6172f78a18da4ffa21",
+          "size": 9504
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/acgan_replay.py",
+          "blob_sha": "88ec0460f8488bfb20417d25cc745d0985d44e81",
+          "size": 4909
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/detector_smoke.py",
+          "blob_sha": "379abb9afd77d0f3471ea12b47369ee144899f49",
+          "size": 6559
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/physics_monitor.py",
+          "blob_sha": "88d6de3df7fb8bbcd31174a9cd8e7881ff843a72",
+          "size": 6042
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements-research-cpu.txt",
+          "blob_sha": "6c2d193a4988442b82e188a404b0cb0605fbd87e",
+          "size": 2289
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_bkm07_final.py",
+          "blob_sha": "6edf35396abf2dbde1d87275bad180f36a451f56",
+          "size": 8122
+        },
+        {
+          "path": "run_ctrl_temporal.py",
+          "blob_sha": "37707bc859d763455dd46c54cc13f3fbaa5e9e87",
+          "size": 8054
+        },
+        {
+          "path": "run_detector_smoke.py",
+          "blob_sha": "726d13e433400c318537727b6ed822ded5be63c9",
+          "size": 11037
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_observation_collisions.py",
+          "blob_sha": "41fbf54f7ce7079909ff468bbab53c6514240a82",
+          "size": 7326
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_physics_monitor.py",
+          "blob_sha": "7d59e32407288adc45f2648873e75b4fea1aa5ed",
+          "size": 20400
+        },
+        {
+          "path": "run_physics_pilot.py",
+          "blob_sha": "5ded7d6ffd049cc67b1faca946030695a78df1af",
+          "size": 20670
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_physics_monitor.py",
+          "blob_sha": "b752321832ad49c2ee37ea0cb5f55b63113e6a65",
+          "size": 2282
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/qkd-jepa-anomaly",
+      "commit": "61b44e767d1bdc0e37ec647151d5bcccf5d22cd9",
+      "tree_truncated": false,
+      "tracked_file_count": 2843,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "c51b12f8f446e2f41462f5b2d0389fc88d53365d",
+          "size": 3084
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "29e2c1c727d38e26a0c343fa0e187f055623fb89",
+          "size": 13149
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "121feca61595460d1a70345c3c0672a8fa4cedba",
+          "size": 2818
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/qkd-jepa-gan",
+      "commit": "956f1ab385aa5fcab3947832125ceee2c53ec365",
+      "tree_truncated": false,
+      "tracked_file_count": 2844,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/qkd-observation-collisions",
+      "commit": "6c017054d2faa6f52d16282ac6cf8621bf79e2e6",
+      "tree_truncated": false,
+      "tracked_file_count": 2854,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DETECTOR_SMOKE.md",
+          "blob_sha": "b8151c73cdac761319ab716b32e5bd4fa2d1fed3",
+          "size": 3266
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "PHYSICS_MONITOR.md",
+          "blob_sha": "20dc13ecb793a580cc6e092a2470b96fe62a94bb",
+          "size": 6618
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/acgan_replay.py",
+          "blob_sha": "88ec0460f8488bfb20417d25cc745d0985d44e81",
+          "size": 4909
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/detector_smoke.py",
+          "blob_sha": "379abb9afd77d0f3471ea12b47369ee144899f49",
+          "size": 6559
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/physics_monitor.py",
+          "blob_sha": "88d6de3df7fb8bbcd31174a9cd8e7881ff843a72",
+          "size": 6042
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_detector_smoke.py",
+          "blob_sha": "726d13e433400c318537727b6ed822ded5be63c9",
+          "size": 11037
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_observation_collisions.py",
+          "blob_sha": "41fbf54f7ce7079909ff468bbab53c6514240a82",
+          "size": 7326
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_physics_monitor.py",
+          "blob_sha": "7d59e32407288adc45f2648873e75b4fea1aa5ed",
+          "size": 20400
+        },
+        {
+          "path": "run_physics_pilot.py",
+          "blob_sha": "5ded7d6ffd049cc67b1faca946030695a78df1af",
+          "size": 20670
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_physics_monitor.py",
+          "blob_sha": "b752321832ad49c2ee37ea0cb5f55b63113e6a65",
+          "size": 2282
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/qkd-physics-monitor",
+      "commit": "f74b2c6b74b725efa2e98fa90eae6cd0eceed125",
+      "tree_truncated": false,
+      "tracked_file_count": 2851,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DETECTOR_SMOKE.md",
+          "blob_sha": "b8151c73cdac761319ab716b32e5bd4fa2d1fed3",
+          "size": 3266
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "PHYSICS_MONITOR.md",
+          "blob_sha": "38e14400ae99f5047ec31dca7296eb4b2743300c",
+          "size": 3153
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/detector_smoke.py",
+          "blob_sha": "379abb9afd77d0f3471ea12b47369ee144899f49",
+          "size": 6559
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/physics_monitor.py",
+          "blob_sha": "88d6de3df7fb8bbcd31174a9cd8e7881ff843a72",
+          "size": 6042
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_detector_smoke.py",
+          "blob_sha": "726d13e433400c318537727b6ed822ded5be63c9",
+          "size": 11037
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_physics_monitor.py",
+          "blob_sha": "5dd0e09d7d1ae118037aceca5cc69b739d284ce4",
+          "size": 18951
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_physics_monitor.py",
+          "blob_sha": "b752321832ad49c2ee37ea0cb5f55b63113e6a65",
+          "size": 2282
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/qkd-physics-pilot",
+      "commit": "b2b1db3de00a2aaa427374c7a7cbd31befa1d459",
+      "tree_truncated": false,
+      "tracked_file_count": 2853,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DETECTOR_SMOKE.md",
+          "blob_sha": "b8151c73cdac761319ab716b32e5bd4fa2d1fed3",
+          "size": 3266
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "bf3252483a6b551c819e2f7a0fae9768645a25ed",
+          "size": 8618
+        },
+        {
+          "path": "JEPA_ANOMALY.md",
+          "blob_sha": "6f43e480f1c23ca9580338d73fa084fe034282f5",
+          "size": 4406
+        },
+        {
+          "path": "PHYSICS_MONITOR.md",
+          "blob_sha": "20dc13ecb793a580cc6e092a2470b96fe62a94bb",
+          "size": 6618
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/acgan_replay.py",
+          "blob_sha": "88ec0460f8488bfb20417d25cc745d0985d44e81",
+          "size": 4909
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/detector_smoke.py",
+          "blob_sha": "379abb9afd77d0f3471ea12b47369ee144899f49",
+          "size": 6559
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "7d18d76ba05fed48e269f0fc142f857d6f797752",
+          "size": 5434
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/masked_gan.py",
+          "blob_sha": "6199116ddfd27fd52a9a51d59c3dadd863998af6",
+          "size": 6356
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8a317b338097c5cafc969dabcdcf633abf94cec2",
+          "size": 11376
+        },
+        {
+          "path": "qkd_transfer/physics_monitor.py",
+          "blob_sha": "88d6de3df7fb8bbcd31174a9cd8e7881ff843a72",
+          "size": 6042
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_detector_smoke.py",
+          "blob_sha": "726d13e433400c318537727b6ed822ded5be63c9",
+          "size": 11037
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_jepa_anomaly.py",
+          "blob_sha": "18945390101e676f400675b7f1d1ea74eb0a50f7",
+          "size": 15978
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_physics_monitor.py",
+          "blob_sha": "7d59e32407288adc45f2648873e75b4fea1aa5ed",
+          "size": 20400
+        },
+        {
+          "path": "run_physics_pilot.py",
+          "blob_sha": "5ded7d6ffd049cc67b1faca946030695a78df1af",
+          "size": 20670
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_jepa_anomaly.py",
+          "blob_sha": "2c43b42a79b2da250a4037f28cbd93af54e1f64d",
+          "size": 4523
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_physics_monitor.py",
+          "blob_sha": "b752321832ad49c2ee37ea0cb5f55b63113e6a65",
+          "size": 2282
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "0175c9b5df61b2f565fc1e5840928595562b6a49",
+          "size": 8772
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "27123159095ea95cbfb1fa6a51449d23c03812ea",
+          "size": 27519
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "codex/standalone-qkd-dl",
+      "commit": "d9dccf8dc21a266202360bde714585786a00b8b6",
+      "tree_truncated": false,
+      "tracked_file_count": 2840,
+      "tracked_output_json": 974,
+      "tracked_output_predictions": 1800,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "AUDIT_FIXES.md",
+          "blob_sha": "654d4252b24d346c4e9deb72f29618e60de36be1",
+          "size": 1854
+        },
+        {
+          "path": "DL_README.md",
+          "blob_sha": "dd60447334115f27ea18ac4f5049afccda2b78cd",
+          "size": 31679
+        },
+        {
+          "path": "FOLLOWUP_STUDY.md",
+          "blob_sha": "21200eab9ed5a39eb263af214858e1215c95e4f6",
+          "size": 6587
+        },
+        {
+          "path": "QKD_PIPELINE_README.md",
+          "blob_sha": "24b65fed7ba6ed31f50faa461a385c52bc85cd16",
+          "size": 13072
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "99d0954ec78638cf94a13023156abbdeb09cce59",
+          "size": 19331
+        },
+        {
+          "path": "RESEARCH_EXTENSION.md",
+          "blob_sha": "e1b0b91300e02aa684db8d59eeb22af166dd7b6c",
+          "size": 8344
+        },
+        {
+          "path": "TRANSFER_STUDY.md",
+          "blob_sha": "c803524965f67a5e28b7288d2c6bb95138d4ba2f",
+          "size": 14858
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "72880e0f7845ad1c631b30c2de51de000e6e8dcf",
+          "size": 599823
+        },
+        {
+          "path": "docs/FOLLOWUP_BASELINE_FINDINGS.md",
+          "blob_sha": "d45f8058a4e58f38091619497c5b35f874f225c3",
+          "size": 3566
+        },
+        {
+          "path": "docs/QKD_PIPELINE_GUIDE.md",
+          "blob_sha": "0c97efc66e1f68675e8f7ec4c81748f9b57e97df",
+          "size": 14651
+        },
+        {
+          "path": "docs/SAVED_OUTPUT_REVIEW.md",
+          "blob_sha": "739d70da1dfca0eb719c142b6a3c9082237f4b6b",
+          "size": 5761
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "install_followup_service.sh",
+          "blob_sha": "65e788869737dcaea797a69f269b04b97f9f30e2",
+          "size": 569
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "qkd_pipeline.py",
+          "blob_sha": "3aec7a8c245671d3e5559a86599d404de4c9c62c",
+          "size": 184741
+        },
+        {
+          "path": "qkd_shift_audit.py",
+          "blob_sha": "0f9f4324b9e94e06f78006fe8bace7cd5b388961",
+          "size": 3396
+        },
+        {
+          "path": "qkd_transfer/__init__.py",
+          "blob_sha": "72d43e4700abfb52858e6e3abd61eb1aadae1cc5",
+          "size": 82
+        },
+        {
+          "path": "qkd_transfer/analysis.py",
+          "blob_sha": "d62507b428ca47b68b99366f2baf218ab625b633",
+          "size": 13684
+        },
+        {
+          "path": "qkd_transfer/data.py",
+          "blob_sha": "8b93bba8a67e44e1eb0c70968d0e0fe843dab7d5",
+          "size": 5342
+        },
+        {
+          "path": "qkd_transfer/evaluation.py",
+          "blob_sha": "a7fb9a236b5b28269ac70147d04f3d690104b54d",
+          "size": 5485
+        },
+        {
+          "path": "qkd_transfer/experiments.py",
+          "blob_sha": "3b7f0f458dc9d297b6c538d360d0be6c915c83fe",
+          "size": 14693
+        },
+        {
+          "path": "qkd_transfer/features.py",
+          "blob_sha": "f3cd9e4551da373bebff6a3595d101cf1e6abbbd",
+          "size": 3258
+        },
+        {
+          "path": "qkd_transfer/models.py",
+          "blob_sha": "8348c1d8320f18762c00b5e77e6d6dc88c343df5",
+          "size": 10911
+        },
+        {
+          "path": "qkd_transfer/shifts.py",
+          "blob_sha": "7bff4a84fa03b4067d544e29e30b9538a6769ef7",
+          "size": 3563
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run.txt",
+          "blob_sha": "7583b269cfc8fff2de55338b76ab17e8ea027368",
+          "size": 1183
+        },
+        {
+          "path": "run_followup.sh",
+          "blob_sha": "a93be1656a40a31103c87eef56ddf366f4c833e7",
+          "size": 647
+        },
+        {
+          "path": "run_full.sh",
+          "blob_sha": "3b9c56ed72b70dc386a130ce18b446ac5b1fb148",
+          "size": 1989
+        },
+        {
+          "path": "run_output_review.sh",
+          "blob_sha": "7aad38e030fe7870860f6adbe37de7363fbf0dbe",
+          "size": 1903
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        },
+        {
+          "path": "run_research.sh",
+          "blob_sha": "1de55bdd7bc21a4fe3ec75ac13a63c3e556f5cfd",
+          "size": 1176
+        },
+        {
+          "path": "run_transfer_study.py",
+          "blob_sha": "a98a029102213de7d905db879571ac1ac902772f",
+          "size": 7054
+        },
+        {
+          "path": "test_research_extension.py",
+          "blob_sha": "b703f8e9d6aa59f6bbae6a17e15bc646c13dbddc",
+          "size": 4240
+        },
+        {
+          "path": "tests/test_output_review.py",
+          "blob_sha": "6cef217eb92d790ccc2159e39983d10b4f4d818f",
+          "size": 5359
+        },
+        {
+          "path": "tests/test_qkd_followup.py",
+          "blob_sha": "1df9960db4558da2aa0e0b80f97c4ece16de0b96",
+          "size": 6791
+        },
+        {
+          "path": "tests/test_qkd_storage.py",
+          "blob_sha": "04297a04a8d4c8e24d3fdba674b9cc27ede853ca",
+          "size": 2981
+        },
+        {
+          "path": "tests/test_transfer_study.py",
+          "blob_sha": "cc41505a1bc15c2bd9e11a4b5309a0b20c3d9c1d",
+          "size": 8555
+        },
+        {
+          "path": "tools/qkd_followup.py",
+          "blob_sha": "117cf4498f4f710826de2995d446c648195a6f79",
+          "size": 25956
+        },
+        {
+          "path": "tools/review_transfer_outputs.py",
+          "blob_sha": "675544464515e53c96d54771bfeab63b6e88c140",
+          "size": 16824
+        }
+      ]
+    },
+    {
+      "branch": "main",
+      "commit": "c09d8b5a9a37811ecae8059ee59ed5cbdd9ec644",
+      "tree_truncated": false,
+      "tracked_file_count": 28,
+      "tracked_output_json": 0,
+      "tracked_output_predictions": 0,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "DL_README.md",
+          "blob_sha": "301d6cad5b71fa572f6ceb2d041d4c9b5b5a43e9",
+          "size": 31165
+        },
+        {
+          "path": "QuantumKeyDistribution_Draft2 (1).ipynb",
+          "blob_sha": "afa7ede2dc3c68a8408029f1dccc1da778fb65db",
+          "size": 1606007
+        },
+        {
+          "path": "Quantumkey_Draft.ipynb",
+          "blob_sha": "74a3d8cf707425ad043bd92eb107fef54229e143",
+          "size": 384389
+        },
+        {
+          "path": "README (1).md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "a5e21de489651cdf121909e747ec2709bb953bbd",
+          "size": 18810
+        },
+        {
+          "path": "changed (1).ipynb",
+          "blob_sha": "46248d195159a98800f668637bc1be182603992c",
+          "size": 1567877
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "e2dce6b440a0853ff9e6fe05eac46db9d62b77a4",
+          "size": 600127
+        },
+        {
+          "path": "documentation_work/dl_regularization/baseline_changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "documentation_work/dl_regularization/summarize_changes.py",
+          "blob_sha": "6478bd01adc5225fd4082b4384c521802c284ea1",
+          "size": 1772
+        },
+        {
+          "path": "documentation_work/dl_regularization/verify_dl.py",
+          "blob_sha": "982c96c99f2c2befb546690af07d743ec4869f55",
+          "size": 11250
+        },
+        {
+          "path": "documentation_work/test_changed_review.py",
+          "blob_sha": "a77e15cc579c180ad60fff8043a2712fbdf00d8e",
+          "size": 10832
+        },
+        {
+          "path": "qkd-finaldraft.ipynb",
+          "blob_sha": "e1e1fcd0a42fe22d95d0ec50077d03d6695014ad",
+          "size": 2379802
+        },
+        {
+          "path": "qkd.ipynb",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        {
+          "path": "qkd.py",
+          "blob_sha": "5e026e505d3a51ea98f2c0b515b9f1bf2b2713ee",
+          "size": 64428
+        },
+        {
+          "path": "qkd_fixed.py",
+          "blob_sha": "ad4a0ba12fc3add621f19c7791aa008d77ea59b4",
+          "size": 37000
+        },
+        {
+          "path": "qkd_ml_v2.1.ipynb",
+          "blob_sha": "14920a71378acbdecd3cb06ff27e8e37fa220910",
+          "size": 303043
+        },
+        {
+          "path": "qkd_ml_v3.py",
+          "blob_sha": "c3e4ed0ec7134de70c3dbeb1605a532495e8fd29",
+          "size": 30819
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run_qkd.sh",
+          "blob_sha": "2ebd67a3ce9b58d61511463950e251a51b98e448",
+          "size": 548
+        }
+      ]
+    },
+    {
+      "branch": "v2_results",
+      "commit": "971018220304b69b5c47697386d8a7bf849a4868",
+      "tree_truncated": false,
+      "tracked_file_count": 11,
+      "tracked_output_json": 0,
+      "tracked_output_predictions": 0,
+      "tracked_output_checkpoints": 0,
+      "tracked_data_csv": 0,
+      "tracked_output_data_files": 0,
+      "code_and_documentation": [
+        {
+          "path": "RUN_INSTRUCTIONS.md",
+          "blob_sha": "b22e318ce0ad8e5dd3a3e9e7c3601deb4eb1c3ac",
+          "size": 3443
+        },
+        {
+          "path": "changed.ipynb",
+          "blob_sha": "37d511b13bb0952c0b31158e12c4008d4b792177",
+          "size": 669580
+        },
+        {
+          "path": "changed.py",
+          "blob_sha": "22a972a1c2181ef1095de8d7f6d4ef425ce4ce71",
+          "size": 585780
+        },
+        {
+          "path": "push_results.sh",
+          "blob_sha": "aa161bc91b9162ba15ab64cd39ed2fd16b1c1f41",
+          "size": 802
+        },
+        {
+          "path": "requirements.txt",
+          "blob_sha": "71274e17772fdbdaac6d1acb427d39d1aaef38c9",
+          "size": 387
+        },
+        {
+          "path": "run_bg.sh",
+          "blob_sha": "76e9c6ee487bf2b3a4071362378ab1f40d6b9492",
+          "size": 1716
+        },
+        {
+          "path": "run_quick_test.py",
+          "blob_sha": "5f4f9f9df004d7b1d7388d8db3c371cf2e1b64ca",
+          "size": 720
+        },
+        {
+          "path": "stop_bg.sh",
+          "blob_sha": "1129190f93d376affb0dd6145a39479a9ac0476f",
+          "size": 175
+        }
+      ]
+    }
+  ]
+}
