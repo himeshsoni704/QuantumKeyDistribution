@@ -1,6 +1,6 @@
 # QKD Codex notebook original-cell audit
 
-Original source `codex/qkd-full-pipeline-notebook@7e8146af100adc3f0d7f03e124265f8e98973fe4`, 38 cells (0-indexed). Revised notebook has 45 cells with inserted provenance, simulator, ML/DL and independent arithmetic-verification material. Original indices are stable in this table.
+Original source `codex/qkd-full-pipeline-notebook@7e8146af100adc3f0d7f03e124265f8e98973fe4`, 38 cells (0-indexed). Revised notebook was first expanded to 45 cells, then to 80 cells with full original-branch coverage, pinned source-run commands, original experiment analysis, and added verification cells. Original indices are stable in this table.
 
 **Verified**: source and tracked artifact static agreement, not a claim of numerical reproduction. **Corrected**: provenance, mode, claim, or validation issue fixed. **Unverified**: insufficient artifact or executable evidence. **Deprecated**: superseded earlier behavior. **Incorrect**: contradictory claim not yet corrected.
 
@@ -64,3 +64,9 @@ Original source `codex/qkd-full-pipeline-notebook@7e8146af100adc3f0d7f03e124265f
 ## Incomplete verification requiring workstation data
 
 Recover saved session arrays/configs and checkpoints, audit parameter/sample independence and data hashes across roots, rerun source tests, run full notebook in locked environment, and independently recompute class scores, AUROC, thresholds and confidence intervals. No primary independent BKM07 confirmation is claimed.
+
+## Full-branch expansion (December 4, 2026)
+
+All 14 remote branch-tip studies are now documented with original code links in the expanded notebook (Parts I–IX), including Claude historical ML/DL, `v2_results` failure, standalone ML/DL, five-stage transfer/follow-up, honest-only JEPA, masked GAN, 17-detector smoke, physics monitor/pilot, observation collisions, frozen BKM07 study, ordered/shuffled temporal controls, and the original Codex full notebook. Original cells 0–37 remain mapped above. New sections are source-backed documentation and optional visualization/integration, not fabricated reruns.
+
+An offline local validator was added at `audit/validate_notebook.py`; its Python compile and metric checks must be run in a local checkout and were **not** executed by the remote GitHub connector. All original workstation result values retain historical/unverified labels.
