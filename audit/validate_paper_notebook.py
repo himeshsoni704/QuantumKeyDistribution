@@ -10,6 +10,7 @@ and compiles Python code cells to detect basic mistakes before interactive revie
 """
 from __future__ import annotations
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -78,6 +79,41 @@ def validate():
             errors.append(f"Cell {index} syntax error: {e}")
     if "np.random.randn" in whole or "random sample predictions" in whole:
         errors.append("Potential synthetic data in research notebook")
+
+    # Recheck actual historical confusion-matrix arithmetic independently
+    # from the six committed JSON records; this is not original training.
+    checked = 0
+    for protocol in ("bb84", "bkm07", "e91"):
+        for model in ("logistic", "ae_lstm"):
+            metrics_file = ROOT / "out" / "results" / protocol / model / "seed0.json"
+            if not metrics_file.is_file():
+                print("UNAVAILABLE historic JSON:", metrics_file.relative_to(ROOT))
+                continue
+            recorded = json.loads(metrics_file.read_text(encoding="utf-8"))
+            metrics = recorded.get("test", recorded).get("classification", {})
+            matrix = metrics.get("confusion_matrix")
+            if not matrix:
+                errors.append(f"Missing stored confusion matrix: {metrics_file}")
+                continue
+            size = len(matrix)
+            if any(len(row) != size for row in matrix):
+                errors.append(f"Invalid historical confusion-matrix shape: {metrics_file}")
+                continue
+            total = sum(map(sum, matrix))
+            accuracy = sum(matrix[i][i] for i in range(size))/total
+            per_class = []
+            for i in range(size):
+                tp = matrix[i][i]
+                support = sum(matrix[i]) + sum(row[i] for row in matrix)
+                per_class.append(2*tp/support if support else 0.)
+            f1 = sum(per_class)/size
+            if not math.isclose(accuracy, metrics.get("accuracy",-1), rel_tol=0, abs_tol=1e-10):
+                errors.append(f"Stored accuracy mismatch: {metrics_file}")
+            if not math.isclose(f1, metrics.get("macro_f1",-1), rel_tol=0, abs_tol=1e-10):
+                errors.append(f"Stored macro F1 mismatch: {metrics_file}")
+            checked += 1
+    print("Historical original result arithmetic checks:",checked,
+          "(BKM07 scores remain pre-correction)")
     print(f"Notebook: {len(cells)} cells; "
           f"{sum(c.get('cell_type') == 'code' for c in cells)} code; "
           f"{sum(c.get('cell_type') == 'markdown' for c in cells)} Markdown")
