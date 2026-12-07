@@ -1,0 +1,38 @@
+{
+  "schema": "full",
+  "normalization": "standard",
+  "hidden": 32,
+  "scales": [
+    1,
+    2,
+    4
+  ],
+  "epochs": 5,
+  "patience": 3,
+  "batch_size": 16,
+  "lr": 0.001,
+  "bootstrap": 100,
+  "alpha": 0.05,
+  "domain_lambda": 0.1,
+  "adversarial_weight": 0.1,
+  "routing": "explicit",
+  "lora_rank": 4,
+  "modes": [
+    "shared",
+    "shared_private",
+    "moe"
+  ],
+  "regimes": [
+    "within",
+    "joint"
+  ],
+  "seeds": [
+    0
+  ],
+  "budgets": [
+    5
+  ],
+  "adaptation": [
+    "head_only"
+  ]
+}
