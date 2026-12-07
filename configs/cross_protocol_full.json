@@ -1,0 +1,47 @@
+{
+  "schema": "common",
+  "normalization": "standard",
+  "hidden": 32,
+  "epochs": 100,
+  "patience": 10,
+  "batch_size": 32,
+  "lr": 0.001,
+  "bootstrap": 1000,
+  "alpha": 0.05,
+  "domain_lambda": 0.1,
+  "adversarial_weight": 0.1,
+  "routing": "explicit",
+  "lora_rank": 4,
+  "modes": [
+    "shared",
+    "dann",
+    "shared_private",
+    "moe"
+  ],
+  "regimes": [
+    "within",
+    "zero_shot",
+    "few_shot",
+    "honest_reference",
+    "lopo",
+    "joint"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "budgets": [
+    5,
+    20,
+    100,
+    -1
+  ],
+  "adaptation": [
+    "head_only",
+    "lora",
+    "full"
+  ]
+}
