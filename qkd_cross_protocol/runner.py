@@ -31,6 +31,7 @@ class Cfg:
     schema: str = "common"
     normalization: str = "standard"
     hidden: int = 32
+    scales: tuple = (1, 2, 4)
     epochs: int = 100
     patience: int = 10
     batch_size: int = 32
@@ -247,7 +248,7 @@ def training_run(root,bundles,sources,cfg,mode,seed,device,regime,name,
             norm=Preprocessor(meta["normalizer_mode"],z["mean"],z["std"],
                               meta["fit_groups"],names)
         model=ProtocolDetector(len(names),hidden=cfg.hidden,mode=mode,
-                   routing=cfg.routing,lora_rank=cfg.lora_rank,
+                   routing=cfg.routing,lora_rank=cfg.lora_rank,scales=cfg.scales,
                    training_protocols=meta["trained_experts"])
         model.load_state_dict(torch.load(weights,weights_only=True,map_location="cpu"))
         return model,norm,json.loads(lockfile.read_text()),path
@@ -263,7 +264,7 @@ def training_run(root,bundles,sources,cfg,mode,seed,device,regime,name,
     # Set seed BEFORE weight initialization, not just before training.
     seed_all(seed)
     model=ProtocolDetector(len(train[-1]),hidden=cfg.hidden,mode=mode,
-                           routing=cfg.routing,lora_rank=cfg.lora_rank,
+                           routing=cfg.routing,lora_rank=cfg.lora_rank,scales=cfg.scales,
                            training_protocols=sources)
     if init_state is not None:
         model=copy.deepcopy(init_state[0])
@@ -302,12 +303,17 @@ def plan(cfg,bundles):
 
 def load_config(path):
     raw=json.loads(Path(path).read_text())
-    cfg=Cfg(**{k:tuple(v) if k in {"modes","regimes","seeds","budgets","adaptation"} else v
+    cfg=Cfg(**{k:tuple(v) if k in {"modes","regimes","seeds","budgets","adaptation","scales"} else v
                for k,v in raw.items()})
     if any(x not in ("within","zero_shot","few_shot","lopo","joint","honest_reference") for x in cfg.regimes):
         raise ValueError("Unsupported evaluation regime")
-    if cfg.schema not in ("qber","common","common_support"):
-        raise ValueError("Only portable original schemas are supported for strict transfer")
+    if cfg.schema not in ("qber","common","common_support","full","specific"):
+        raise ValueError("Unknown original feature schema")
+    if cfg.schema in ("full","specific") and any(
+        r not in ("within","joint") for r in cfg.regimes):
+        raise ValueError("Full/specific only within/joint: not portable to strict transfer")
+    if not cfg.scales or any(int(k)<1 for k in cfg.scales):
+        raise ValueError("Causal TCN scales must be positive")
     if cfg.normalization not in ("raw","standard","honest"):
         raise ValueError("Unsupported normalization")
     if cfg.epochs<1 or cfg.patience<1 or cfg.alpha<=0 or cfg.alpha>=1:
