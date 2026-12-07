@@ -140,3 +140,22 @@ cat out_crossproto_pilot/completion.json
 - Do not claim trained-model deployment, early attack prediction, guaranteed 5% FAR or novelty until independently demonstrated.
 
 The original **LoRa** wireless system is unrelated to **LoRA** low-rank model adaptation; the repository's old `LOPO` means leave-one-protocol-out.
+
+
+## 9. Additional controlled architectural ablations
+
+The default portable full matrix only uses the original `common` feature schema. The runner now supports a `scales` configuration; the original multi-scale arm uses dilations `[1,2,4]` and the control below uses only `[1]`. Both keep the *same source feature information*.
+
+```bash
+python -m qkd_cross_protocol.runner plan --data-root "$DATA" \
+  --out out_crossproto_single_scale --config configs/cross_protocol_single_scale.json
+
+python -m qkd_cross_protocol.runner plan --data-root "$DATA" \
+  --out out_crossproto_native --config configs/cross_protocol_native_within.json
+```
+
+The latter separately tests original `full` native measurement features with **within/joint only**; full/specific inputs are prohibited for strict unseen-protocol transfer. Do not interpret native-feature improvements as an effect of the model architecture alone. Distinguish known-protocol routing from learned invariance.
+
+The **local source-compatible integration test** exercised a four-mode, single-seed, one-epoch grid on a fresh original-generator `--smoke` dataset: 28 completed training fits and 60 evaluations. Median fit time was about 0.03 s on this tiny CPU fixture and saved artifacts occupied about 1.9 MiB. These values are *not* estimates for a full research dataset; the GPU CI and five-seed research matrix have not completed.
+
+The GitHub Actions workflow `.github/workflows/qkd-cross-protocol-tests.yml` checks the pushed Python source and ten unit tests when GitHub runners are available. A pending workflow is **not** a passing check. Review its run result before claiming repository-side verification.
