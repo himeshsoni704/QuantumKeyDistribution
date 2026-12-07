@@ -138,9 +138,10 @@ class ProtocolDetector(nn.Module):
                     routes[ids,0] = .5
                     routes[ids,j+1] = .5
                 elif self.routing == "explicit":
-                    logits[ids] = private_logit
-                    routes[ids,0] = 0
-                    routes[ids,j+1] = 1
+                    # Shared branch must train for unknown-protocol fallback.
+                    logits[ids] = .25*shared[ids] + .75*private_logit
+                    routes[ids,0] = .25
+                    routes[ids,j+1] = .75
             if self.mode == "moe" and self.route is not None:
                 gate = torch.softmax(self.route(pooled), -1)
                 for i,p in enumerate(protocols):
