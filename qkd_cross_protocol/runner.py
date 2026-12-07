@@ -260,6 +260,8 @@ def training_run(root,bundles,sources,cfg,mode,seed,device,regime,name,
     else:
         norm=copy.deepcopy(init_state[1])
     train=transform(train,norm);val=transform(val,norm)
+    # Set seed BEFORE weight initialization, not just before training.
+    seed_all(seed)
     model=ProtocolDetector(len(train[-1]),hidden=cfg.hidden,mode=mode,
                            routing=cfg.routing,lora_rank=cfg.lora_rank,
                            training_protocols=sources)
