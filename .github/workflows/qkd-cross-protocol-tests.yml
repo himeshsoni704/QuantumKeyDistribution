@@ -1,0 +1,31 @@
+name: QKD cross-protocol source checks
+on:
+  push:
+    branches: [research/cross-protocol-robust-20261207]
+    paths:
+      - 'qkd_cross_protocol/**'
+      - 'tests/test_cross_protocol_*.py'
+      - 'configs/cross_protocol_*.json'
+      - '.github/workflows/qkd-cross-protocol-tests.yml'
+  pull_request:
+    paths:
+      - 'qkd_cross_protocol/**'
+      - 'tests/test_cross_protocol_*.py'
+      - 'configs/cross_protocol_*.json'
+jobs:
+  source-and-model-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install runtime and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pandas scipy scikit-learn torch pytest
+      - name: Compile source (does not train on research datasets)
+        run: python -m compileall -q qkd_cross_protocol
+      - name: Unit-test network, QKD feature and checkpoint boundaries
+        run: python -m pytest -q tests/test_cross_protocol_models.py tests/test_cross_protocol_runner.py
