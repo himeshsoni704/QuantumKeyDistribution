@@ -249,6 +249,23 @@ def main(argv=None):
         raise RuntimeError("CUDA unavailable")
     lock=root/"matrix.lock"
     root.mkdir(parents=True,exist_ok=True)
+    # Refuse to combine data/code from different research revisions.
+    source=Path(__file__).resolve().parent.parent
+    checked=("qkd_cross_protocol/matrix.py","qkd_cross_protocol/runner.py",
+             "qkd_cross_protocol/models.py","qkd_cross_protocol/recalibrate.py",
+             "qkd_transfer/data.py","qkd_transfer/experiments.py",
+             "qkd_transfer/features.py","qkd_transfer/models.py",
+             "run_transfer_study.py")
+    identity=dict(profile=args.profile, ablations=not args.no_ablations,
+                  data_root=args.data_root, data=info,
+                  code_hashes={name:hashlib.sha256((source/name).read_bytes()).hexdigest()
+                               for name in checked})
+    manifest_path=root/"suite_manifest.json"
+    if manifest_path.exists():
+        if json.loads(manifest_path.read_text())!=identity:
+            raise ValueError("Suite data/config/code changed. Use a new output root.")
+    else:
+        atomic_json(manifest_path,identity)
     handle_lock(lock)
     try:
         descriptor=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o644)
