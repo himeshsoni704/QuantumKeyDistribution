@@ -176,6 +176,8 @@ def run_study(args, bundles):
                             payload = cached_fit(folder, lambda: make_fit([bundles[source]], kind, schema, normalization, representation, args, seed))
                             if 'within' in args.regimes:
                                 evaluate(payload, bundles[source], folder/'within', args, 'within')
+                                if 'stress' in bundles[source].splits:
+                                    evaluate(payload, bundles[source], folder/'within_stress', args, 'within_stress', 'stress')
                             portable = schema not in ('full', 'specific')
                             for target in protocols:
                                 if target == source:
@@ -235,18 +237,74 @@ def run_study(args, bundles):
                                                         bootstrap=bootstrap(b['labels'], b['score'], b['groups'],
                                                         float(b['threshold']), args.bootstrap, seed, a['score'],
                                                         float(a['threshold']))))
-                        if schema not in ('full', 'specific') and 'lopo' in args.regimes:
+                        if schema not in ('full', 'specific') and ('lopo' in args.regimes or 'lopo_few_shot' in args.regimes):
                             for target in protocols:
                                 sources = [bundles[p] for p in protocols if p != target]
                                 if len(sources) < 2:
                                     continue
                                 folder = root/tag/f'lopo_{target}'
                                 payload = cached_fit(folder, lambda: make_fit(sources, kind, schema, normalization, representation, args, seed))
-                                evaluate(payload, bundles[target], folder/'test', args, 'lopo')
+                                if 'lopo' in args.regimes:
+                                    evaluate(payload, bundles[target], folder/'test', args, 'lopo')
+                                    if 'stress' in bundles[target].splits:
+                                        evaluate(payload, bundles[target], folder/'stress', args, 'lopo_stress','stress')
+                        if 'lopo_few_shot' in args.regimes and schema not in ('full','specific') and kind != 'qber':
+                            for target in protocols:
+                                source_names=[p for p in protocols if p!=target]
+                                sources=[bundles[p] for p in source_names]
+                                target_data=bundles[target]
+                                base_folder=root/tag/f'lopo_{target}'
+                                source_fit=cached_fit(base_folder,lambda:make_fit(
+                                    sources,kind,schema,normalization,representation,args,seed))
+                                for budget in args.budgets:
+                                    try:
+                                        selected=label_budget(target_data,budget,seed)
+                                    except ValueError as error:
+                                        save_json(base_folder/f'lopo_budget_{budget}_unavailable.json',
+                                                  {'reason':str(error)})
+                                        continue
+                                    methods=('scratch','pooled') if kind in ('logistic','rf','boosting') else ('scratch','head_only','partial')
+                                    for method in methods:
+                                        folder=(root/tag/f'lopo_scratch_{target}_{budget}'
+                                                if method=='scratch' else
+                                                base_folder/f'lopo_few_{target}_{budget}_{method}')
+                                        if method=='pooled':
+                                            build=lambda:make_fit(sources,kind,schema,normalization,
+                                                representation,args,seed,budget=budget,
+                                                extra_train=(target_data,selected))
+                                        else:
+                                            build=lambda:make_fit([target_data],kind,schema,normalization,
+                                                representation,args,seed,selected,
+                                                None if method=='scratch' else source_fit,method,budget)
+                                        fitted=cached_fit(folder,build)
+                                        evaluated=evaluate(fitted,target_data,folder/'test',args,
+                                                           'lopo_few_shot_scratch' if method=='scratch' else 'lopo_few_shot_transfer')
+                                        save_json(folder/'budget.json',dict(budget_per_original_class=budget,
+                                            selected_groups=target_data.groups[selected].tolist(),
+                                            method=method,source_protocols=source_names,
+                                            target=target,ten_percent_per_class=budget==-10,
+                                            limitation='Source pretraining is on two protocols. Target validation/calibration sets are extra labels for scratch/fine-tune. Pooled refit calibrates on source.'))
+                                        if method!='scratch':
+                                            scratch=root/tag/f'lopo_scratch_{target}_{budget}/test/predictions.npz'
+                                            with np.load(scratch) as a, np.load(folder/'test'/'predictions.npz') as b:
+                                                if not np.array_equal(a['groups'],b['groups']):
+                                                    raise ValueError('LOPO few-shot group mismatch')
+                                                ma=metrics(a['labels'],a['score'],float(a['threshold']))
+                                                mb=metrics(b['labels'],b['score'],float(b['threshold']))
+                                                gain={k:mb[k]-ma[k] for k in ('macro_f1','attack_recall',
+                                                      'honest_false_alarm_rate','auroc','average_precision')}
+                                                paired=bootstrap(b['labels'],b['score'],b['groups'],
+                                                    float(b['threshold']),args.bootstrap,seed,
+                                                    a['score'],float(a['threshold']))
+                                            save_json(folder/'paired_transfer_gain.json',dict(point=gain,
+                                                bootstrap=paired,source=source_names,target=target,
+                                                seed=seed,budget=budget,method=method))
                         if 'joint' in args.regimes:
                             folder = root/tag/'joint_shared_binary'
                             payload = cached_fit(folder, lambda: make_fit(list(bundles.values()), kind, schema, normalization, representation, args, seed))
                             for target in protocols:
                                 evaluate(payload, bundles[target], folder/target, args, 'joint_shared_binary')
+                                if 'stress' in bundles[target].splits:
+                                    evaluate(payload, bundles[target], folder/f'{target}_stress', args, 'joint_stress', 'stress')
     from .analysis import summarize
     summarize(root)
