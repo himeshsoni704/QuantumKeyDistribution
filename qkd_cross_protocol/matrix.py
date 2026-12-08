@@ -20,7 +20,7 @@ from qkd_transfer.data import load_runs
 PROTOCOLS = ("bb84", "bkm07", "e91")
 BASELINES = ("logistic", "rf", "boosting", "mlp", "lstm", "ae_lstm", "jepa_lstm")
 ARCHITECTURES = ("shared", "dann", "shared_private", "moe")
-PORTABLE_SCHEMAS = ("common", "common_support")
+PORTABLE_SCHEMAS = ("common", "common_support", "shared_observables")
 PHASES = ("individual", "pairwise", "threeway")
 
 @dataclass(frozen=True)
