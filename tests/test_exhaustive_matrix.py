@@ -104,3 +104,23 @@ def test_lopo_few_shot_dann_unknown_domain_on_tiny_fixture(tmp_path, monkeypatch
         "lopo","lopo_few_shot_transfer","lopo_few_shot_scratch","joint"}
     assert (result["regime"]=="lopo_few_shot_transfer").sum()==9
     assert (result["regime"]=="lopo").sum()==3
+
+
+def test_nominal_shared_observable_schema_seven_window_features():
+    from qkd_transfer.features import features
+    names=["qber_key","detection_rate","accepted_fraction","key_count"]
+    n,t,f=6,5,len(names)
+    den=np.ones((n,t,f))
+    den[:,:,0]=40
+    num=np.ones((n,t,f))
+    num[:,:,0]=2
+    d=Runs("bb84",num,den,np.array([0,1,0,1,0,1]),
+           np.array([f"bb84:{i}" for i in range(n)]),
+           {"train":np.arange(2),"val":np.arange(2,3),
+            "cal_A":np.arange(3,4),"cal_B":np.arange(4,5),
+            "test":np.arange(5,6)},names,{})
+    x,m,selected=features(d,"shared_observables")
+    assert x.shape==(n,t,7)
+    assert len(selected)==7
+    assert m.all()
+    assert selected[-3:]==["detection_rate","accepted_fraction","log_key_count"]
