@@ -231,9 +231,11 @@ def evaluate(model,norm,lock,data,cfg,device,path,regime,source,seed,budget=None
     measured=metrics(test[2],score,threshold)
     interval=bootstrap(test[2],score,test[3],threshold,cfg.bootstrap,seed)
     path.mkdir(parents=True,exist_ok=False)
-    np.savez_compressed(path/"predictions.npz",groups=test[3],labels=test[2],score=score,
+    np.savez_compressed(path/"predictions.npz",groups=test[3],labels=test[2],
+                        original_labels=data.labels[data.splits[split]],score=score,
                         threshold=float(threshold))
     record=dict(regime=regime,source=source,target=data.protocol,seed=seed,
+                schema=cfg.schema,normalization=cfg.normalization,input_feature_count=len(test[-1]),
                 budget=budget,model=model.mode,routing=model.routing,
                 target_honest_adaptation=target_honest,split=split,
                 metrics=measured,bootstrap=interval,threshold=float(threshold),
