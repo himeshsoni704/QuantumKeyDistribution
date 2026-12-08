@@ -37,6 +37,12 @@ assert torch.cuda.is_available(), "CUDA unavailable to the selected Python envir
 print("CUDA:",torch.cuda.get_device_name(0),"Torch:",torch.__version__)
 PY
 nvidia-smi
+FREE_MIB="$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1 | tr -d ' ')"
+if [[ "$FREE_MIB" =~ ^[0-9]+$ ]] && (( FREE_MIB < 12000 )); then
+  echo "ERROR: less than 12 GiB free GPU VRAM ($FREE_MIB MiB)."
+  echo "Check other Python/GPU processes; do not kill them automatically."
+  exit 2
+fi
 df -h "$ROOT"
 "$PY" -m pytest -q \
   tests/test_cross_protocol_models.py tests/test_cross_protocol_runner.py \
