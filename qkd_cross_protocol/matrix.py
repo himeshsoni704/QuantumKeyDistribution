@@ -51,6 +51,7 @@ def all_stages(phase="all", ablations=True):
                                     ("within", "joint"), ("moe",), "learned"))
         stages.append(Stage("individual_qber", "individual", "baseline", "qber",
                             ("within",), ("qber",)))
+
     if "pairwise" in phases:
         for schema in PORTABLE_SCHEMAS:
             stages.extend([
@@ -69,14 +70,29 @@ def all_stages(phase="all", ablations=True):
                                     ("within", "zero_shot", "few_shot",
                                      "honest_reference"), ("moe",), "learned"))
         stages.append(Stage("pairwise_qber", "pairwise", "baseline", "qber",
-                            ("within", "zero_shot"), ("qber",)))
+                            ("within", "zero_shot"), ("qber",)))        stages.append(Stage("pairwise_qber_target_honest", "pairwise", "recalibrate",
+                            "qber", ("honest_reference",), (),
+                            parent="pairwise_qber"))
+        for normalization in ("raw", "honest"):
+            stages.extend([
+                Stage(f"pairwise_baselines_common_norm_{normalization}", "pairwise",
+                      "baseline", "common", ("within", "zero_shot", "reference"),
+                      BASELINES),
+                Stage(f"pairwise_architectures_common_norm_{normalization}", "pairwise",
+                      "architecture", "common", ("within", "zero_shot",
+                          "honest_reference"), ARCHITECTURES),
+            ])
+        if ablations:
+            stages.append(Stage("pairwise_tcn_single_scale", "pairwise", "architecture",
+                                "common", ("within", "zero_shot", "honest_reference"),
+                                ("shared",)))
     if "threeway" in phases:
         for schema in PORTABLE_SCHEMAS:
             stages.extend([
                 Stage(f"threeway_baselines_{schema}", "threeway", "baseline",
-                      schema, ("lopo", "joint"), BASELINES),
+                      schema, ("lopo", "lopo_few_shot", "joint"), BASELINES),
                 Stage(f"threeway_architectures_{schema}", "threeway", "architecture",
-                      schema, ("lopo", "joint"), ARCHITECTURES),
+                      schema, ("lopo", "lopo_few_shot", "joint"), ARCHITECTURES),
             ])
             if ablations:
                 stages.append(Stage(f"threeway_moe_learned_{schema}",
@@ -84,6 +100,15 @@ def all_stages(phase="all", ablations=True):
                                     ("lopo", "joint"), ("moe",), "learned"))
         stages.append(Stage("threeway_qber", "threeway", "baseline", "qber",
                             ("lopo", "joint"), ("qber",)))
+        for normalization in ("raw", "honest"):
+            stages.append(Stage(f"threeway_baselines_common_norm_{normalization}",
+                                "threeway", "baseline", "common", ("lopo", "joint"),
+                                BASELINES))
+        if ablations:
+            stages.append(Stage("threeway_dann_lambda_zero", "threeway", "architecture",
+                                "common", ("lopo", "joint"), ("dann",)))
+            stages.append(Stage("threeway_dann_lambda_half", "threeway", "architecture",
+                                "common", ("lopo", "joint"), ("dann",)))
     return stages
 
 def profile(profile):
@@ -95,11 +120,16 @@ def profile(profile):
                 representations=["latent", "combined"])
 
 def architecture_config(stage, p):
-    return dict(schema=stage.schema, normalization="standard",
-                hidden=32, scales=[1,2,4], epochs=p["epochs"],
+    norm=("raw" if stage.name.endswith("norm_raw") else
+          "honest" if stage.name.endswith("norm_honest") else "standard")
+    scales=[1] if stage.name=="pairwise_tcn_single_scale" else [1,2,4]
+    adversarial_weight=(0.0 if stage.name=="threeway_dann_lambda_zero" else
+                        .5 if stage.name=="threeway_dann_lambda_half" else .1)
+    return dict(schema=stage.schema, normalization=norm,
+                hidden=32, scales=scales, epochs=p["epochs"],
                 patience=p["patience"], batch_size=32, lr=0.001,
                 bootstrap=p["bootstrap"], alpha=0.05,
-                domain_lambda=0.1, adversarial_weight=0.1,
+                domain_lambda=0.1, adversarial_weight=adversarial_weight,
                 routing=stage.routing, lora_rank=4,
                 modes=list(stage.models), regimes=list(stage.regimes),
                 seeds=p["seeds"], budgets=p["budgets"],
@@ -127,7 +157,8 @@ def stage_cmd(s, args, p):
     elif s.family == "baseline":
         cmd = [sys.executable, "-u", "run_transfer_study.py", "run", *base,
                "--schemas", s.schema,
-               "--normalizations", "raw" if s.schema=="qber" else "standard",
+               "--normalizations", ("raw" if s.schema=="qber" or s.name.endswith("norm_raw") else
+                    "honest" if s.name.endswith("norm_honest") else "standard"),
                "--models", *s.models, "--representations",
                *p["representations"], "--regimes", *s.regimes,
                "--seeds", *map(str,p["seeds"]),
