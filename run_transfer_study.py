@@ -56,13 +56,19 @@ def plan(args, bundles):
                 if 'joint' in args.regimes:
                     count += 1
                 if schema not in ('full', 'specific'):
-                    if 'lopo' in args.regimes and n >= 3:
+                    if ('lopo' in args.regimes or 'lopo_few_shot' in args.regimes) and n >= 3:
                         count += n
-                if 'few_shot' in args.regimes and model in ('mlp','lstm','ae_lstm','jepa_lstm'):
+                if 'few_shot' in args.regimes and model != 'qber':
                     for d in bundles.values():
                         smallest = min((d.labels[d.splits['train']] == c).sum() for c in set(d.labels[d.splits['train']]))
                         available = sum(b != 0 and (b < 0 or b <= smallest) for b in args.budgets)
                         count += available*(1+2*(n-1))
+                if 'lopo_few_shot' in args.regimes and schema not in ('full','specific') and model != 'qber':
+                    for d in bundles.values():
+                        smallest = min((d.labels[d.splits['train']] == c).sum()
+                                       for c in set(d.labels[d.splits['train']]))
+                        available = sum(b != 0 and (b < 0 or b <= smallest) for b in args.budgets)
+                        count += available*(2 if model in ('logistic','rf','boosting') else 3)
                 jobs += count*nrepr*len(args.seeds)
     array_bytes = sum(d.num.nbytes+d.den.nbytes for d in bundles.values())
     return dict(training_jobs=jobs, max_epochs_per_training_phase=args.epochs,
