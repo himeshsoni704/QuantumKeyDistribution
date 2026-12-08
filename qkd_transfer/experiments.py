@@ -27,9 +27,14 @@ def collect(bundles, split, schema):
     return concatenate([inputs(d, d.splits[split], schema) for d in bundles])
 
 
-def make_fit(bundles, kind, schema, normalization, representation, args, seed, selected=None, initial=None, mode='scratch', budget=None):
+def make_fit(bundles, kind, schema, normalization, representation, args, seed, selected=None, initial=None, mode='scratch', budget=None, extra_train=None):
     # Caller passes only source bundles for strict zero-shot / LOPO.
     train = collect(bundles, 'train', schema) if selected is None else inputs(bundles[0], selected, schema)
+    if extra_train is not None:
+        # Classical few-shot transfer: source train + chosen target TRAIN examples only.
+        # This is pooled refitting (not weight fine-tuning); calibrate on source data.
+        target_bundle, chosen_ids = extra_train
+        train = concatenate((train, inputs(target_bundle, chosen_ids, schema)))
     val = collect(bundles, 'val', schema)
     x, m, y, groups = train
     vx, vm, vy, vg = val
@@ -182,7 +187,7 @@ def run_study(args, bundles):
                                         evaluate(payload, target_data, folder/f'stress_{target}', args, 'zero_shot', 'stress')
                                 if portable and 'reference' in args.regimes and normalization == 'honest':
                                     evaluate(payload, target_data, folder/f'honest_reference_{target}', args, 'honest_reference', reference=True)
-                                if 'few_shot' in args.regimes and kind in ('mlp', 'lstm', 'ae_lstm', 'jepa_lstm'):
+                                if 'few_shot' in args.regimes and kind != 'qber':
                                     for budget in args.budgets:
                                         if budget == 0:
                                             if portable:
@@ -193,15 +198,31 @@ def run_study(args, bundles):
                                         except ValueError as error:
                                             save_json(folder/f'budget_{target}_{budget}_unavailable.json', {'reason': str(error)})
                                             continue
-                                        for method in ('scratch', 'head_only', 'partial'):
+                                        methods = (('scratch','pooled') if kind in ('logistic','rf','boosting')
+                                                   else ('scratch','head_only','partial'))
+                                        for method in methods:
                                             # Scratch is cached once per target, not once per source.
                                             destination = (root/tag/f'scratch_{target}_{budget}' if method == 'scratch'
                                                            else folder/f'few_{target}_{budget}_{method}')
-                                            adapted = cached_fit(destination, lambda: make_fit([target_data], kind, schema, normalization, representation, args, seed, chosen,
-                                                                                             None if method == 'scratch' else payload, method, budget))
-                                            result = evaluate(adapted, target_data, destination/'test', args, 'few_shot')
-                                            save_json(destination/'budget.json', dict(budget_per_original_class=budget, selected_groups=target_data.groups[chosen].tolist(), method=method,
-                                                                                     initialization_source=source if method != 'scratch' else None))
+                                            if method == 'pooled':
+                                                # Classical estimators cannot accept a neural head-only update.
+                                                # Train a fresh model on source train plus LIMITED target train.
+                                                # Honest target calibration is evaluated separately.
+                                                build = lambda: make_fit([bundles[source]], kind, schema, normalization,
+                                                                         representation, args, seed, budget=budget,
+                                                                         extra_train=(target_data, chosen))
+                                            else:
+                                                build = lambda: make_fit([target_data], kind, schema, normalization,
+                                                                         representation, args, seed, chosen,
+                                                                         None if method == 'scratch' else payload, method, budget)
+                                            adapted = cached_fit(destination, build)
+                                            result = evaluate(adapted, target_data, destination/'test', args,
+                                                              'few_shot_pooled' if method == 'pooled' else 'few_shot')
+                                            save_json(destination/'budget.json', dict(budget_per_original_class=budget,
+                                                ten_percent_per_class=budget == -10,
+                                                selected_groups=target_data.groups[chosen].tolist(), method=method,
+                                                initialization_source=source if method != 'scratch' else None,
+                                                limitation='Scratch uses target validation/calibration beyond budget; pooled calibrates on source. Compare at matched target honest FAR.'))
                                             if method != 'scratch':
                                                 scratch_path = root/tag/f'scratch_{target}_{budget}/test/predictions.npz'
                                                 with np.load(scratch_path) as a, np.load(destination/'test/predictions.npz') as b:
@@ -209,7 +230,11 @@ def run_study(args, bundles):
                                                         raise ValueError('Paired comparison groups differ')
                                                     ma, mb = metrics(a['labels'], a['score'], float(a['threshold'])), metrics(b['labels'], b['score'], float(b['threshold']))
                                                     gains = {k: mb[k]-ma[k] for k in ('macro_f1', 'attack_recall', 'honest_false_alarm_rate', 'auroc')}
-                                                    save_json(destination/'paired_transfer_gain.json', dict(point=gains, bootstrap=bootstrap(b['labels'], b['score'], b['groups'], float(b['threshold']), args.bootstrap, seed, a['score'], float(a['threshold']))))
+                                                    save_json(destination/'paired_transfer_gain.json', dict(point=gains,
+                                                        source=source,target=target,seed=seed,budget=budget,method=method,
+                                                        bootstrap=bootstrap(b['labels'], b['score'], b['groups'],
+                                                        float(b['threshold']), args.bootstrap, seed, a['score'],
+                                                        float(a['threshold']))))
                         if schema not in ('full', 'specific') and 'lopo' in args.regimes:
                             for target in protocols:
                                 sources = [bundles[p] for p in protocols if p != target]
