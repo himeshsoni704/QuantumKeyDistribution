@@ -66,9 +66,9 @@ def make_fit(bundles, kind, schema, normalization, representation, args, seed, s
                 label_usage=dict(supervised_train=len(y), validation=len(vy), temperature_calibration=len(labels_a),
                                  threshold_honest_reference=int((labels_b == 0).sum()),
                                  honest_pretraining=int((y == 0).sum()) if initial is None and kind in ('ae_lstm', 'jepa_lstm') else 0),
-                source_protocols=[d.protocol for d in bundles], mode=mode, budget_per_original_class=budget,
+                source_protocols=[d.protocol for d in bundles], mode=('pooled' if extra_train is not None else mode), budget_per_original_class=budget,
                 initialization_source=initial['source_protocols'] if initial else [],
-                seconds=time.monotonic()-started, seed=seed)
+                seconds=time.monotonic()-started, seed=seed, extra_train_groups=(extra_train[0].groups[extra_train[1]].tolist() if extra_train is not None else []))
 
 
 def save_checkpoint(path, payload):
