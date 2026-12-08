@@ -64,3 +64,43 @@ def test_10_percent_budget_uses_train_only():
     assert len(label_budget(d,5,0))==15
     with pytest.raises(ValueError):
         label_budget(d,-3,0)
+
+
+def test_lopo_few_shot_dann_unknown_domain_on_tiny_fixture(tmp_path, monkeypatch):
+    """End-to-end source/target transfer on tiny **test-only** synthetic arrays."""
+    import json
+    import qkd_cross_protocol.runner as experiment
+    from qkd_transfer.data import validate
+
+    def fixture(protocol):
+        rng=np.random.default_rng(87)
+        n,t=20,6
+        y=np.tile([0,1],10)
+        den=np.full((n,t,1),10.,dtype=float)
+        num=rng.binomial(10,.08+y[:,None,None]*.07,size=(n,t,1)).astype(float)
+        splits=dict(train=np.arange(8), val=np.arange(8,12),
+                    cal_A=np.arange(12,14), cal_B=np.arange(14,16),
+                    test=np.arange(16,20))
+        return validate(Runs(protocol,num,den,y,
+            np.array([f"{protocol}:{i}" for i in range(n)]),
+            splits,["qber_key"],dict(test_fixture=True,protocol=protocol)))
+
+    bundles={p:fixture(p) for p in ("bb84","bkm07","e91")}
+    monkeypatch.setattr(experiment,"load_runs",lambda root,p:bundles[p])
+    config=tmp_path/"lopo.json"
+    config.write_text(json.dumps(dict(schema="common", hidden=12,
+        epochs=1, patience=1, batch_size=8, bootstrap=2,
+        alpha=.05, modes=["dann"], regimes=["lopo","lopo_few_shot","joint"],
+        seeds=[0], budgets=[1], adaptation=["head_only","lora","full"])))
+    out=tmp_path/"new"
+    experiment.main(["run","--data-root",str(tmp_path/"source"),
+                     "--out",str(out),"--config",str(config),
+                     "--device","cpu","--threads","2"])
+    completed=json.loads((out/"completion.json").read_text())
+    assert completed["completed"]
+    import pandas as pd
+    result=pd.read_csv(out/"results.csv")
+    assert set(result["regime"])=={
+        "lopo","lopo_few_shot_transfer","lopo_few_shot_scratch","joint"}
+    assert (result["regime"]=="lopo_few_shot_transfer").sum()==9
+    assert (result["regime"]=="lopo").sum()==3
