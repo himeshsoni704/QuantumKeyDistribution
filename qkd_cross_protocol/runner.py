@@ -322,7 +322,7 @@ def load_config(path):
                for k,v in raw.items()})
     if any(x not in ("within","zero_shot","few_shot","lopo","lopo_few_shot","joint","honest_reference") for x in cfg.regimes):
         raise ValueError("Unsupported evaluation regime")
-    if cfg.schema not in ("qber","common","common_support","full","specific"):
+    if cfg.schema not in ("qber","common","common_support","shared_observables","full","specific"):
         raise ValueError("Unknown original feature schema")
     if cfg.schema in ("full","specific") and any(
         r not in ("within","joint") for r in cfg.regimes):
