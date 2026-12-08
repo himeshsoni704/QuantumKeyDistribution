@@ -70,7 +70,8 @@ def all_stages(phase="all", ablations=True):
                                     ("within", "zero_shot", "few_shot",
                                      "honest_reference"), ("moe",), "learned"))
         stages.append(Stage("pairwise_qber", "pairwise", "baseline", "qber",
-                            ("within", "zero_shot"), ("qber",)))        stages.append(Stage("pairwise_qber_target_honest", "pairwise", "recalibrate",
+                            ("within", "zero_shot"), ("qber",)))
+        stages.append(Stage("pairwise_qber_target_honest", "pairwise", "recalibrate",
                             "qber", ("honest_reference",), (),
                             parent="pairwise_qber"))
         for normalization in ("raw", "honest"):
@@ -97,7 +98,7 @@ def all_stages(phase="all", ablations=True):
             if ablations:
                 stages.append(Stage(f"threeway_moe_learned_{schema}",
                                     "threeway", "architecture", schema,
-                                    ("lopo", "joint"), ("moe",), "learned"))
+                                    ("lopo", "lopo_few_shot", "joint"), ("moe",), "learned"))
         stages.append(Stage("threeway_qber", "threeway", "baseline", "qber",
                             ("lopo", "joint"), ("qber",)))
         for normalization in ("raw", "honest"):
