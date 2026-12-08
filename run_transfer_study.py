@@ -18,7 +18,7 @@ def parser():
     p.add_argument('--out', default='out_transfer_v1')
     p.add_argument('--protocols', nargs='+', default=['bb84', 'bkm07', 'e91'])
     p.add_argument('--models', nargs='+', choices=['qber', 'logistic', 'rf', 'boosting', 'mlp', 'lstm', 'ae_lstm', 'jepa_lstm'], default=['qber', 'logistic', 'rf', 'boosting', 'mlp', 'ae_lstm', 'jepa_lstm'])
-    p.add_argument('--schemas', nargs='+', choices=['qber', 'common', 'common_support', 'full', 'specific'], default=['qber', 'common'])
+    p.add_argument('--schemas', nargs='+', choices=['qber', 'common', 'common_support', 'shared_observables', 'full', 'specific'], default=['qber', 'common'])
     p.add_argument('--normalizations', nargs='+', choices=['raw', 'standard', 'honest'], default=['raw', 'standard'])
     p.add_argument('--representations', nargs='+', choices=['latent', 'combined'], default=['latent', 'combined'])
     p.add_argument('--regimes', nargs='+', choices=['within', 'zero_shot', 'few_shot', 'lopo', 'joint', 'reference'], default=['within', 'zero_shot', 'few_shot', 'lopo', 'joint'])
