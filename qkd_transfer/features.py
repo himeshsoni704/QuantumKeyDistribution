@@ -5,7 +5,7 @@ import numpy as np
 
 def features(data, schema):
     names = data.names
-    if schema in ('qber', 'common', 'common_support'):
+    if schema in ('qber', 'common', 'common_support', 'shared_observables'):
         j = names.index('qber_key')
         support = data.den[:, :, j:j+1]
         mask = support > 0
@@ -20,10 +20,26 @@ def features(data, schema):
             x = np.concatenate([qber, delta, abs(delta)], axis=-1)
             m = np.concatenate([mask, dm, dm], axis=-1)
             selected += ['adjacent_error_change', 'absolute_error_change']
-        if schema == 'common_support':
+        if schema in ('common_support', 'shared_observables'):
             x = np.concatenate([x, np.log1p(support)], axis=-1)
             m = np.concatenate([m, np.ones_like(mask)], axis=-1)
             selected += ['log_disclosed_key_comparisons']
+        if schema == 'shared_observables':
+            # All three protocols record these observable *names*. They are
+            # not necessarily physically identical: BB84 click rate, BKM07
+            # round-trip survival and E91 coincidence have different channels.
+            # Treat this as a nominal-shared domain-shift ABLATION only.
+            for field in ('detection_rate', 'accepted_fraction', 'key_count'):
+                j=names.index(field)
+                support_field=data.den[:,:,j:j+1]
+                available=support_field>0
+                value=np.divide(data.num[:,:,j:j+1],support_field,
+                                out=np.zeros_like(support_field),where=available)
+                if field == 'key_count':
+                    value=np.log1p(np.maximum(value,0))
+                x=np.concatenate((x,value),axis=-1)
+                m=np.concatenate((m,available),axis=-1)
+                selected.append(('log_' if field == 'key_count' else '')+field)
     else:
         excluded = {'qber_zsr'}  # Exact duplicate of qber_key in corrected BKM07.
         if schema == 'specific':
