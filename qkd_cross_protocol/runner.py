@@ -48,6 +48,7 @@ class Cfg:
     seeds: tuple = (0, 1, 2, 3, 4)
     budgets: tuple = (5, 20, 100, -1)
     adaptation: tuple = ("head_only", "lora", "full")
+    evaluate_stress: bool = False
 
 def seed_all(seed):
     random.seed(seed)
@@ -293,10 +294,12 @@ def fingerprint(root,config,args,bundles):
 
 def plan(cfg,bundles):
     source_jobs=(3 if any(x in cfg.regimes for x in ("within","zero_shot","few_shot","honest_reference")) else 0)
-    lopo_jobs=3 if "lopo" in cfg.regimes else 0
+    lopo_jobs=3 if any(x in cfg.regimes for x in ("lopo", "lopo_few_shot")) else 0
     joint_jobs=1 if "joint" in cfg.regimes else 0
     n=(source_jobs+lopo_jobs+joint_jobs)*len(cfg.modes)*len(cfg.seeds)
     n_fewshot=(3*2*len(cfg.modes)*len(cfg.seeds)*len(cfg.budgets)*(1+len(cfg.adaptation))) if "few_shot" in cfg.regimes else 0
+    if "lopo_few_shot" in cfg.regimes:
+        n_fewshot += 3*len(cfg.modes)*len(cfg.seeds)*len(cfg.budgets)*(1+len(cfg.adaptation))
     total_bytes=sum(d.num.nbytes+d.den.nbytes for d in bundles.values())
     return dict(fit_jobs_before_fewshot=n,potential_fewshot_jobs=n_fewshot,first_stage_max_epochs=cfg.epochs,
                 input_arrays_gib=total_bytes/(1024**3),
@@ -309,7 +312,7 @@ def load_config(path):
     raw=json.loads(Path(path).read_text())
     cfg=Cfg(**{k:tuple(v) if k in {"modes","regimes","seeds","budgets","adaptation","scales"} else v
                for k,v in raw.items()})
-    if any(x not in ("within","zero_shot","few_shot","lopo","joint","honest_reference") for x in cfg.regimes):
+    if any(x not in ("within","zero_shot","few_shot","lopo","lopo_few_shot","joint","honest_reference") for x in cfg.regimes):
         raise ValueError("Unsupported evaluation regime")
     if cfg.schema not in ("qber","common","common_support","full","specific"):
         raise ValueError("Unknown original feature schema")
@@ -384,10 +387,18 @@ def main(argv=None):
                         r=evaluate(model,norm,lock,bundles[target],cfg,args.device,
                                    path/f"{regime}_{target}",regime,[source],seed)
                         records.append(r)
+                        if cfg.evaluate_stress and "stress" in bundles[target].splits:
+                            records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
+                                path/f"{regime}_{target}_stress",regime+"_stress",[source],seed,
+                                split="stress"))
                         if target != source and "honest_reference" in cfg.regimes:
                             records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
                                    path/f"honest_reference_{target}","honest_reference",[source],seed,
                                    target_honest=True))
+                            if cfg.evaluate_stress and "stress" in bundles[target].splits:
+                                records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
+                                    path/f"honest_reference_{target}_stress","honest_reference_stress",[source],seed,
+                                    target_honest=True,split="stress"))
                     if "few_shot" in cfg.regimes:
                         for target in PROTOCOLS:
                             if target == source: continue
@@ -435,17 +446,68 @@ def main(argv=None):
                                          "method":strategy,"point":difference,"paired_bootstrap":paired,
                                          "total_supervised_training_runs":len(selected),
                                          "validation_and_calibration_labels_additional":True}))
-            if "lopo" in cfg.regimes:
+            if "lopo" in cfg.regimes or "lopo_few_shot" in cfg.regimes:
                 for target in PROTOCOLS:
                     sources=[p for p in PROTOCOLS if p!=target]
                     model,norm,lock,path=training_run(out,bundles,sources,cfg,mode,seed,args.device,"lopo",f"lopo_{target}")
-                    records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
-                                            path/f"test_{target}","lopo",sources,seed))
+                    if "lopo" in cfg.regimes:
+                        records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
+                                                path/f"test_{target}","lopo",sources,seed))
+                        if cfg.evaluate_stress and "stress" in bundles[target].splits:
+                            records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
+                                path/f"stress_{target}","lopo_stress",sources,seed,split="stress"))
+                    if "lopo_few_shot" in cfg.regimes:
+                        for budget in cfg.budgets:
+                            try:
+                                selected=label_budget(bundles[target],int(budget),seed)
+                            except ValueError as error:
+                                save_json(out/"unavailable"/f"lopo_{mode}_seed{seed}_{target}_budget{budget}.json",
+                                          {"status":"unavailable","reason":str(error)})
+                                continue
+                            chosen=target_subset(bundles[target],selected,cfg.schema)
+                            scratch_name=f"scratch_{target}_budget{budget}"
+                            scratch_key=(mode,seed,target,budget)
+                            if scratch_key not in scratch_cache:
+                                sc_model,sc_norm,sc_lock,sc_folder=training_run(
+                                    out,bundles,[target],cfg,mode,seed,args.device,
+                                    "lopo_few_shot",scratch_name,train_override=chosen,budget=budget)
+                                sc_record=evaluate(sc_model,sc_norm,sc_lock,bundles[target],cfg,args.device,
+                                    sc_folder/"test","lopo_few_shot_scratch",[target],seed,budget=budget)
+                                records.append(sc_record)
+                                scratch_cache[scratch_key]=(sc_record,sc_folder)
+                            sc_record,sc_folder=scratch_cache[scratch_key]
+                            for strategy in cfg.adaptation:
+                                name=f"lopo_transfer_{'+'.join(sources)}_to_{target}_budget{budget}_{strategy}"
+                                ft_model,ft_norm,ft_lock,ft_folder=training_run(
+                                    out,bundles,[target],cfg,mode,seed,args.device,"lopo_few_shot",
+                                    name,train_override=chosen,init_state=(model,norm),
+                                    strategy=strategy,budget=budget)
+                                trained=evaluate(ft_model,ft_norm,ft_lock,bundles[target],cfg,args.device,
+                                    ft_folder/"test","lopo_few_shot_transfer",sources,seed,budget=budget)
+                                records.append(trained)
+                                with np.load(sc_folder/"test"/"predictions.npz",allow_pickle=False) as a, \
+                                     np.load(ft_folder/"test"/"predictions.npz",allow_pickle=False) as b:
+                                    if not np.array_equal(a["groups"],b["groups"]):
+                                        raise ValueError("LOPO scratch/transfer groups differ")
+                                    paired=bootstrap(b["labels"],b["score"],b["groups"],
+                                                     float(b["threshold"]),cfg.bootstrap,seed,
+                                                     a["score"],float(a["threshold"]))
+                                difference={k:trained["metrics"][k]-sc_record["metrics"][k]
+                                            for k in ("macro_f1","attack_recall",
+                                                      "honest_false_alarm_rate","auroc","average_precision")}
+                                save_json(ft_folder/"test"/"paired_gain.json",safe_json(
+                                    {"source":sources,"target":target,"seed":seed,"budget":budget,
+                                     "method":strategy,"point":difference,"paired_bootstrap":paired,
+                                     "total_supervised_training_runs":len(selected),
+                                     "validation_and_calibration_labels_additional":True}))
             if "joint" in cfg.regimes:
                 model,norm,lock,path=training_run(out,bundles,list(PROTOCOLS),cfg,mode,seed,args.device,"joint","joint")
                 for target in PROTOCOLS:
                     records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
                                             path/f"test_{target}","joint",list(PROTOCOLS),seed))
+                    if cfg.evaluate_stress and "stress" in bundles[target].splits:
+                        records.append(evaluate(model,norm,lock,bundles[target],cfg,args.device,
+                            path/f"stress_{target}","joint_stress",list(PROTOCOLS),seed,split="stress"))
     rows=[]
     for r in records:
         rows.append({**{k:v for k,v in r.items() if k not in ("metrics","bootstrap")},**r["metrics"]})
