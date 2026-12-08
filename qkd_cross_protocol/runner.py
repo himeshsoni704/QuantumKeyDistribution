@@ -145,9 +145,15 @@ def train_model(model, train, val, cfg, device, seed, strategy="full"):
             loss=(F.binary_cross_entropy_with_logits(output["logits"],y,reduction="none")*weights).sum()
             domain=output.get("domain_logits")
             honest=(y==0)
-            if domain is not None and honest.any() and cfg.adversarial_weight>0:
-                labels=torch.tensor([train_protocols.index(p) for p in protocols],device=device)
-                loss=loss+cfg.adversarial_weight*F.cross_entropy(domain[honest],labels[honest])
+            # During LOPO few-shot adaptation, target is not among source domains.
+            # Do not invent a source-domain label for the unseen target.
+            known=torch.tensor([p in train_protocols for p in protocols],device=device,dtype=torch.bool)
+            domain_valid=honest & known
+            if domain is not None and domain_valid.any() and cfg.adversarial_weight>0:
+                labels=torch.tensor([train_protocols.index(p) if p in train_protocols else 0
+                                     for p in protocols],device=device)
+                loss=loss+cfg.adversarial_weight*F.cross_entropy(domain[domain_valid],
+                                                                   labels[domain_valid])
             loss.backward()
             torch.nn.utils.clip_grad_norm_(params,5.0)
             optimizer.step()
