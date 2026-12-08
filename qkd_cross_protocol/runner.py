@@ -109,6 +109,10 @@ def transform(tup, norm):
     return (norm.transform(x,m),m,y,groups,protocols,names)
 
 def scores(model, data, device, batch_size=64):
+    # The original training/checkpoint writer stores weights on CPU.
+    # Always place the loaded model on the requested inference device.
+    # Otherwise CUDA evaluation after save_fit()/resume fails with a device mismatch.
+    model.to(device)
     model.eval()
     result=[]
     with torch.inference_mode():
