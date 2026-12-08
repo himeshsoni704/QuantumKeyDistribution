@@ -104,6 +104,8 @@ def load_runs(root, protocol):
 def label_budget(data, budget, seed):
     if budget == 0:
         raise ValueError('Zero labels must use strict zero-shot, not adaptation')
+    if budget < -1 and budget != -10:
+        raise ValueError('Only -10 (10 percent per class) and -1 (all) are valid negative budgets')
     rng = np.random.default_rng(seed)
     train = data.splits['train']
     chosen = []
@@ -114,5 +116,10 @@ def label_budget(data, budget, seed):
         rng.shuffle(ids)
         if budget > len(ids):
             raise ValueError(f'Budget {budget} exceeds class {label} training count {len(ids)}')
-        chosen.extend(ids if budget < 0 else ids[:budget])
+        if budget == -10:
+            # Special research budget: 10% of each training class, never test/validation.
+            take = max(1, int(np.ceil(0.10 * len(ids))))
+            chosen.extend(ids[:take])
+        else:
+            chosen.extend(ids if budget == -1 else ids[:budget])
     return np.asarray(sorted(chosen), dtype=int)
