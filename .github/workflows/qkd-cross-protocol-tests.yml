@@ -27,7 +27,7 @@ jobs:
       - name: Install runtime and test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy pandas scipy scikit-learn torch pytest
+          python -m pip install numpy pandas scipy scikit-learn torch pytest matplotlib
       - name: Compile source (does not train on research datasets)
         run: python -m compileall -q qkd_cross_protocol qkd_transfer
       - name: Unit-test network, QKD feature and checkpoint boundaries
