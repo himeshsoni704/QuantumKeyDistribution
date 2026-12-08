@@ -109,6 +109,7 @@ def main(argv=None):
                             bootstrap=bootstrap(y,score,groups,locked["threshold"],a.bootstrap,seed))
                 directory.mkdir(parents=True,exist_ok=True)
                 np.savez_compressed(directory/"predictions.npz",labels=y,groups=groups,
+                                    original_labels=target_bundle.labels[ids],
                                     score=score,threshold=float(locked["threshold"]))
                 save_json(expected,result)
                 records.append(result)
