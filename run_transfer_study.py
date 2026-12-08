@@ -79,7 +79,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     if not 1 <= args.epochs <= 100 or args.patience < 1 or args.bootstrap < 0 or args.batch_size < 1:
         raise ValueError('Require 1..100 epochs, positive patience/batch size and nonnegative bootstrap count')
-    if any(b < -1 for b in args.budgets) or len(set(args.protocols)) != len(args.protocols):
+    if any(b < -1 and b != -10 for b in args.budgets) or len(set(args.protocols)) != len(args.protocols):
         raise ValueError('Invalid budgets or duplicate protocols')
     if not 0 < args.alpha < 1:
         raise ValueError('alpha must be in (0,1)')
