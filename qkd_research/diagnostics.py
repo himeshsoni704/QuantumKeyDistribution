@@ -173,7 +173,7 @@ def binomial_residuals(data, schema):
 
 def run_protocol(data, output, schemas, seed, n_repeats=3, shap=False):
     output.mkdir(parents=True,exist_ok=True)
-    all_metrics,all_observability,all_permutation,all_counts=[],[],[],[]
+    all_metrics,all_observability,all_permutation,all_counts,all_shap=[],[],[],[],[]
     for schema in schemas:
         x,m,names=feature_coverage(data,schema)
         all_observability.extend(descriptive_observability(data,schema,x,m,names))
@@ -243,14 +243,29 @@ def run_protocol(data, output, schemas, seed, n_repeats=3, shap=False):
                     z=z[1] if isinstance(result,list) else (z[:,:,1] if z.ndim==3 else z)
                     imp=np.abs(z).mean(axis=0)
                     for j,n in enumerate(summary_names(names)):
-                        all_permutation.append(dict(protocol=data.protocol,schema=schema,model='rf_shap',
-                            feature=n,validation_auc_drop=float(imp[j]),permutation_std=np.nan))
+                        all_shap.append(dict(protocol=data.protocol,schema=schema,model='rf',
+                            feature=n,mean_abs_shap=float(imp[j]),validation_runs=int(len(subset))))
                 except Exception as error:
                     warnings.warn('SHAP skipped: '+str(error),stacklevel=1)
     tables={'baseline_metrics':all_metrics,'observability':all_observability,
-            'permutation_validation':all_permutation,'count_deviance_proxy':all_counts}
+            'permutation_validation':all_permutation,'count_deviance_proxy':all_counts,
+            'shap_importance':all_shap}
     for name,rows in tables.items():
         pd.DataFrame(rows).to_csv(output/f'{name}.csv',index=False)
+    if all_shap:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        df=pd.DataFrame(all_shap)
+        for schema,part in df.groupby('schema'):
+            top=part.sort_values('mean_abs_shap',ascending=False).head(15).iloc[::-1]
+            fig,ax=plt.subplots(figsize=(8,5))
+            ax.barh(top['feature'],top['mean_abs_shap'])
+            ax.set(xlabel='Mean absolute SHAP value (validation)',
+                   title=f'{data.protocol.upper()} / {schema}: RF validation importance')
+            fig.tight_layout()
+            fig.savefig(output/f'shap_{schema}.png',dpi=170)
+            plt.close(fig)
     return {name:len(rows) for name,rows in tables.items()}
 
 
