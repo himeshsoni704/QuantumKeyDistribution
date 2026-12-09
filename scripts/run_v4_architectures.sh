@@ -27,6 +27,14 @@ if [[ "$MODE" == full ]]; then
     FREE=$(df -Pk "$ROOT" | awk 'NR==2 {print $4}')
     (( FREE > 15*1024*1024 )) || { echo 'Less than 15 GiB free' >&2;exit 12; }
     [[ -f "$BASE/seed04/e91/manifest.json" ]] || { echo "Full versioned dataset not generated: $BASE" >&2; exit 13; }
+    # Respect other compute users, including concurrent computer-vision GPU jobs.
+    # Abort, do not silently contend with a running GPU process or stop that job.
+    if command -v nvidia-smi >/dev/null 2>&1; then
+        if nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null | grep -Eq '^[[:space:]]*[0-9]+[[:space:]]*$'; then
+            echo 'GPU compute job already active; refusing to start overlapping benchmark.' >&2
+            exit 17
+        fi
+    fi
 else
     BASE="$ROOT/results/pilot"
     DEVICE=cpu
