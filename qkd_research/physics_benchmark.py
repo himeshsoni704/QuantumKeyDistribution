@@ -62,6 +62,8 @@ def subset_training(d,schema,budget,seed):
     x,m,names=features(d,schema)
     rng=np.random.default_rng(seed)
     train=np.asarray(d.splits['train'])
+    if np.any(d.labels[train]<0):
+        raise ValueError('Unknown attack label in target training; do not silently adapt')
     picked=[]
     # Sample by ORIGINAL attack family rather than binary class so that
     # one rare family is not silently absent from a 1% target budget.
