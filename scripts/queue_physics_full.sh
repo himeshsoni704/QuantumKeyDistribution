@@ -112,6 +112,6 @@ if [[ "$MODE" == 'full' ]]; then
     --ablations full mean_pool attention_pool no_residual no_private no_local \
     --seeds 0 1 2 3 4 --device cuda
 fi
-stage consolidated_report "$PY" -m qkd_research.research_report \
+stage "consolidated_report_${MODE}" "$PY" -m qkd_research.research_report \
   --matrix "$MATRIX" --physics "$BASE" --out "$BASE/report" --chart
 printf 'ALL SELECTED PHYSICS EXTENSION STAGES COMPLETED\n'
