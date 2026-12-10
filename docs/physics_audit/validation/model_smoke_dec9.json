@@ -1,0 +1,177 @@
+[
+  {
+    "model": "logistic",
+    "status": "pass",
+    "seconds": 0.0057386290000067675
+  },
+  {
+    "model": "rf",
+    "status": "pass",
+    "seconds": 0.16847238900004413
+  },
+  {
+    "model": "decision_tree",
+    "status": "pass",
+    "seconds": 0.0014004379999050798
+  },
+  {
+    "model": "svm",
+    "status": "pass",
+    "seconds": 0.0018157460000338688
+  },
+  {
+    "model": "boosting",
+    "status": "pass",
+    "seconds": 0.025061797000034858
+  },
+  {
+    "model": "xgboost",
+    "status": "pass",
+    "seconds": 0.030615886999953545
+  },
+  {
+    "model": "isolation_forest",
+    "status": "pass",
+    "seconds": 0.10741406800002551
+  },
+  {
+    "model": "minirocket",
+    "status": "pass",
+    "seconds": 16.432102353999994
+  },
+  {
+    "model": "multirocket",
+    "status": "pass",
+    "seconds": 17.025815165999916
+  },
+  {
+    "model": "mlp",
+    "status": "pass",
+    "seconds": 1.174776694000002
+  },
+  {
+    "model": "cnn",
+    "status": "pass",
+    "seconds": 0.03723178200004895
+  },
+  {
+    "model": "resnet",
+    "status": "pass",
+    "seconds": 0.031971667999982856
+  },
+  {
+    "model": "inception",
+    "status": "pass",
+    "seconds": 0.07255541600000015
+  },
+  {
+    "model": "lstm",
+    "status": "pass",
+    "seconds": 0.04046840200010138
+  },
+  {
+    "model": "gru",
+    "status": "pass",
+    "seconds": 0.03369195299990224
+  },
+  {
+    "model": "tcn",
+    "status": "pass",
+    "seconds": 0.028539132000105383
+  },
+  {
+    "model": "multiscale_tcn",
+    "status": "pass",
+    "seconds": 0.02595918999998048
+  },
+  {
+    "model": "transformer",
+    "status": "pass",
+    "seconds": 0.03472083500003009
+  },
+  {
+    "model": "shared",
+    "status": "pass",
+    "seconds": 0.027790731999971285
+  },
+  {
+    "model": "private",
+    "status": "pass",
+    "seconds": 0.05200388200000816
+  },
+  {
+    "model": "shared_private",
+    "status": "pass",
+    "seconds": 0.03571094699998412
+  },
+  {
+    "model": "fixed_moe",
+    "status": "pass",
+    "seconds": 0.03533719399990787
+  },
+  {
+    "model": "learned_moe",
+    "status": "pass",
+    "seconds": 0.03589848100000381
+  },
+  {
+    "model": "dann",
+    "status": "pass",
+    "seconds": 0.026779988000043886
+  },
+  {
+    "model": "physics_multibranch",
+    "status": "pass",
+    "seconds": 0.05763702700005524
+  },
+  {
+    "model": "timesnet",
+    "status": "pass",
+    "seconds": 0.05711951399996451
+  },
+  {
+    "model": "patchtst",
+    "status": "pass",
+    "seconds": 0.03629215499995553
+  },
+  {
+    "model": "ae_lstm",
+    "status": "pass",
+    "seconds": 0.020513946999926702
+  },
+  {
+    "model": "jepa_lstm",
+    "status": "pass",
+    "seconds": 0.022206660999927408
+  },
+  {
+    "model": "legacy_mlp",
+    "status": "pass",
+    "seconds": 0.00769237199995132
+  },
+  {
+    "model": "legacy_lstm",
+    "status": "pass",
+    "seconds": 0.011377539000022807
+  },
+  {
+    "model": "ae",
+    "status": "pass",
+    "seconds": 0.011969782999926792
+  },
+  {
+    "model": "denoising_ae",
+    "status": "pass",
+    "seconds": 0.011950293000040801
+  },
+  {
+    "model": "predictive_gru",
+    "status": "pass",
+    "seconds": 0.01745788999994602
+  },
+  {
+    "model": "predictive_tcn",
+    "status": "pass",
+    "seconds": 0.02385264300005474
+  }
+]

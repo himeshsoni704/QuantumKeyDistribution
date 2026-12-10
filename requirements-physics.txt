@@ -1,0 +1,13 @@
+# Install into a separate venv; historical requirements.txt is preserved.
+# Save pip freeze with every execution. GPU torch is installed separately.
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+joblib>=1.3
+pytest>=8
+# Optional baseline/attribution dependencies; omission produces explicit failures.
+xgboost>=2.0
+shap>=0.45
+aeon>=1.1

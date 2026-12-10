@@ -1,0 +1,1 @@
+{"models":["logistic","tcn","physics_multibranch"],"schemas":["common"],"seeds":[0],"epochs":2,"patience":2,"bootstrap":5,"fractions":[0.2],"device":"cpu","width":16,"batch_size":8}

@@ -1,0 +1,38 @@
+{
+  "version": "fixed_emission_segmented_v1",
+  "replicates": 4,
+  "windows": 50,
+  "rounds_per_window": 300,
+  "conditions": [
+    {
+      "error": 0.02,
+      "visibility": 0.95,
+      "distance": 10
+    },
+    {
+      "error": 0.06,
+      "visibility": 0.85,
+      "distance": 10
+    },
+    {
+      "error": 0.02,
+      "visibility": 0.95,
+      "distance": 35
+    },
+    {
+      "error": 0.02,
+      "visibility": 0.95,
+      "distance": 10,
+      "profile": "bursty"
+    }
+  ],
+  "pilot": true,
+  "limitations": [
+    "Detector/drift state resets each window",
+    "Operating-condition pairs use independent random draws",
+    "Not exact-K historical data",
+    "Default ancilla lam retained",
+    "No inference of Eve information from class label",
+    "Multiple comparisons exploratory; intervals unadjusted"
+  ]
+}

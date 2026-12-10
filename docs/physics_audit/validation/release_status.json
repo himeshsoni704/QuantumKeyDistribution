@@ -1,0 +1,18 @@
+{
+  "stage": "complete",
+  "completed": 66,
+  "failed": 0,
+  "pending": 0,
+  "incompatible": 0,
+  "note": "Complete refers to executable jobs, not unsupported requested methods. Read incompatible cases in plan.json.",
+  "wall_seconds": 7.744554233000031,
+  "purpose": "Infrastructure validation only; fixture is not physical QKD data",
+  "release_date": "2026-12-10",
+  "pytest_passed": 67,
+  "pytest_warning": "Third-party pytest deprecation warning",
+  "workstation_executed": false,
+  "gpu_validated": false,
+  "scientific_full_matrix_executed": false,
+  "full_plan_fits": 30440,
+  "explicit_incompatibility_records": 3415
+}

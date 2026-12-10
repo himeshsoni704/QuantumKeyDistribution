@@ -1,0 +1,90 @@
+[
+  {
+    "n": 40,
+    "q0": 0.02,
+    "q1": 0.0224,
+    "total_variation": 0.04163867675056778,
+    "equal_prior_bayes_accuracy": 0.5208193383752839,
+    "threshold": 2,
+    "false_alarm": 0.04567023044071665,
+    "recall": 0.06013472187888723,
+    "kl_bernoulli": 0.00014150372832944435
+  },
+  {
+    "n": 40,
+    "q0": 0.02,
+    "q1": 0.032,
+    "total_variation": 0.17721990954494551,
+    "equal_prior_bayes_accuracy": 0.5886099547724728,
+    "threshold": 2,
+    "false_alarm": 0.04567023044071665,
+    "recall": 0.13559152809697797,
+    "kl_bernoulli": 0.0031138872482402175
+  },
+  {
+    "n": 40,
+    "q0": 0.02,
+    "q1": 0.068,
+    "total_variation": 0.5752487640510429,
+    "equal_prior_bayes_accuracy": 0.7876243820255214,
+    "threshold": 2,
+    "false_alarm": 0.04567023044071665,
+    "recall": 0.5174453811088223,
+    "kl_bernoulli": 0.03641191584585123
+  },
+  {
+    "n": 40,
+    "q0": 0.02,
+    "q1": 0.26,
+    "total_variation": 0.9885854065743935,
+    "equal_prior_bayes_accuracy": 0.9942927032871968,
+    "threshold": 2,
+    "false_alarm": 0.04567023044071665,
+    "recall": 0.9993454648989993,
+    "kl_bernoulli": 0.459019067694862
+  },
+  {
+    "n": 2000,
+    "q0": 0.02,
+    "q1": 0.0224,
+    "total_variation": 0.2908575102064552,
+    "equal_prior_bayes_accuracy": 0.6454287551032276,
+    "threshold": 51,
+    "false_alarm": 0.03721160471265765,
+    "recall": 0.15560226783806538,
+    "kl_bernoulli": 0.00014150372832944435
+  },
+  {
+    "n": 2000,
+    "q0": 0.02,
+    "q1": 0.032,
+    "total_variation": 0.9103960386063191,
+    "equal_prior_bayes_accuracy": 0.9551980193031595,
+    "threshold": 51,
+    "false_alarm": 0.03721160471265765,
+    "recall": 0.9476076433189761,
+    "kl_bernoulli": 0.0031138872482402175
+  },
+  {
+    "n": 2000,
+    "q0": 0.02,
+    "q1": 0.068,
+    "total_variation": 0.9999999584488813,
+    "equal_prior_bayes_accuracy": 0.9999999792244407,
+    "threshold": 51,
+    "false_alarm": 0.03721160471265765,
+    "recall": 1.0,
+    "kl_bernoulli": 0.03641191584585123
+  },
+  {
+    "n": 2000,
+    "q0": 0.02,
+    "q1": 0.26,
+    "total_variation": 0.9999999999999996,
+    "equal_prior_bayes_accuracy": 0.9999999999999998,
+    "threshold": 51,
+    "false_alarm": 0.03721160471265765,
+    "recall": 1.0,
+    "kl_bernoulli": 0.459019067694862
+  }
+]
