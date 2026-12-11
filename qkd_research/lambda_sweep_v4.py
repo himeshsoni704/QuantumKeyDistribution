@@ -335,9 +335,9 @@ def main(argv=None):
                 consolidate(out)
                 print("DONE", status["completed"], "/", len(jobs),
                       protocol, seed, weight,
-                      "test_auroc", round(metrics[1]["auroc"], 4),
-                      "test_recall", round(metrics[1]["attack_recall"], 4),
-                      "test_fpr", round(metrics[1]["observed_fpr"], 4),
+                      "test_auroc", round(metrics[0]["auroc"], 4),
+                      "test_recall", round(metrics[0]["attack_recall"], 4),
+                      "test_fpr", round(metrics[0]["observed_fpr"], 4),
                       flush=True)
     frame = consolidate(out)
     paired_comparisons(frame, out)
