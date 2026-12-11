@@ -26,7 +26,12 @@ def main(argv=None):
     args=sys.argv[1:] if argv is None else list(argv)
     p=argparse.ArgumentParser(add_help=False)
     p.add_argument('--out',default='out_physics_v5/lambda_sweep_full')
-    known,_=p.parse_known_args(args)
+    p.add_argument('--ctrl-weight',type=float,default=1.0)
+    p.add_argument('--detection-weight',type=float,default=1.0)
+    p.add_argument('--accidentals-weight',type=float,default=1.0)
+    known,remaining=p.parse_known_args(args)
+    if min(known.ctrl_weight,known.detection_weight,known.accidentals_weight)<0:
+        p.error('Physics group weights must be nonnegative')
     out=Path(known.out).resolve()
     out.mkdir(parents=True,exist_ok=True)
     root=Path(__file__).resolve().parent.parent
@@ -36,6 +41,9 @@ def main(argv=None):
            'qkd_research/count_likelihoods_v4.py',
            'qkd_research/dataset_v4.py')
     audit=dict(objective='v5 BKM07 CTRL and E91 detector/accidental likelihoods',
+               group_weights=dict(ctrl=known.ctrl_weight,
+                                  detection=known.detection_weight,
+                                  accidentals=known.accidentals_weight),
                research_data='unchanged synthetic physics v0.4 measurement cohorts',
                code_hashes={path:sha(root/path) for path in files})
     identity=out/'v5_implementation_manifest.json'
@@ -45,10 +53,13 @@ def main(argv=None):
         tmp=identity.with_name(identity.name+'.tmp')
         tmp.write_text(json.dumps(audit,indent=2,sort_keys=True)+'\n')
         os.replace(tmp,identity)
-    baseline_runner.DualHeadMonitor=DualHeadMonitorV5
-    if '--out' not in args:
-        args+=['--out',str(out)]
-    baseline_runner.main(args)
+    def configured_monitor(protocol,n_features,hidden=24):
+        return DualHeadMonitorV5(protocol,n_features,hidden,
+                                 ctrl_weight=known.ctrl_weight,
+                                 detection_weight=known.detection_weight,
+                                 accidentals_weight=known.accidentals_weight)
+    baseline_runner.DualHeadMonitor=configured_monitor
+    baseline_runner.main(remaining+['--out',str(out)])
 
 
 if __name__=='__main__':
