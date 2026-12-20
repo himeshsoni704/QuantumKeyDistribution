@@ -50,6 +50,7 @@ def fixed_run(
     seed,
     windows=50,
     rounds_per_window=1000,
+    include_roundtrip=False,
 ):
     import qkd_pipeline as sim
 
@@ -111,9 +112,21 @@ def fixed_run(
             )
             r = dict(zip(("a", "b", "ra", "rb"), obs))
         num, den, _ = sim.window_features(protocol, r, 1)
+        if include_roundtrip:
+            errors = support = 0
+            if protocol == "bkm07":
+                keep = r["survived"] & (r["round_type"] == "SIFT_KEY")
+                errors = np.count_nonzero(keep & (r["bit_A"] != r["bit_A_final"]))
+                support = keep.sum()
+            num = np.column_stack((num, [errors]))
+            den = np.column_stack((den, [support]))
         nums.append(num[0])
         dens.append(den[0])
-    return np.asarray(nums), np.asarray(dens), sim.FEATURES
+    return (
+        np.asarray(nums),
+        np.asarray(dens),
+        list(sim.FEATURES) + (["roundtrip_observed"] if include_roundtrip else []),
+    )
 
 
 def run(out, replicates=8, windows=50, rounds=1000, pilot=False):

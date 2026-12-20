@@ -1,0 +1,1 @@
+{"schemas":["portable_v2","rich_v2"],"models":["logistic","physics_multibranch"],"device":"cpu","epochs":2,"bootstrap":5,"seeds":[0],"fractions":[0.5],"adaptations":["head_only"]}

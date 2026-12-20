@@ -93,7 +93,8 @@ def make_plan(c):
             )
             continue
         portable = (
-            schema in ("common", "common_support", "qber", "common_physics_v1")
+            schema
+            in ("common", "common_support", "qber", "common_physics_v1", "portable_v2")
             and model != "private"
         )
         for p in PROTOCOLS:

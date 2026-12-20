@@ -7,6 +7,19 @@ ORIGINAL = ("common", "specific", "full")
 
 
 def representation(data, schema):
+    if schema in ("portable_v2", "rich_v2"):
+        from .evidence import evidence
+
+        x, m, names = evidence(data, schema == "rich_v2")
+        if schema == "portable_v2":
+            return x, m, names
+        raw, mask, labels = representation(data, "physics_v1")
+        keep = [i for i, label in enumerate(names) if label not in labels]
+        return (
+            np.concatenate([raw, x[:, :, keep]], -1),
+            np.concatenate([mask, m[:, :, keep]], -1),
+            labels + [names[i] for i in keep],
+        )
     if schema == "common_physics_v1":
         # Common measurements with finite-count precision; no channel truth.
         x, mask, names = features(data, "common_support")
