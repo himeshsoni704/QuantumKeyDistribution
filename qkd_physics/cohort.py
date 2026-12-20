@@ -16,7 +16,14 @@ FAMILIES = dict(
 
 
 def generate(
-    out, seed=17, per_class=10, calibration=100, windows=50, rounds=1000, shift=False
+    out,
+    seed=17,
+    per_class=10,
+    calibration=100,
+    windows=50,
+    rounds=1000,
+    shift=False,
+    progress=0,
 ):
     root = Path(out)
     if min(per_class, calibration, windows, rounds) < 1:
@@ -42,6 +49,8 @@ def generate(
                     ["honest"] if split == "cal_B" else ["honest"] + attacks
                 ):
                     idx = len(records)
+                    if progress and idx % progress == 0:
+                        print("Generating", seed, p, split, "session", idx, flush=True)
                     context, draw = np.random.SeedSequence([seed, ip, idx]).spawn(2)
                     rng = np.random.default_rng(context)
                     duration = int(

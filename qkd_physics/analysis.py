@@ -80,7 +80,7 @@ def explain(data_root, job_dir, out, repeats=10, shap=False):
     )
 
 
-def paired(out, count=1000):
+def paired(out, count=1000, resample=bootstrap):
     root = Path(out)
     plan = json.loads((root / "plan.json").read_text())["jobs"]
     rows = []
@@ -110,7 +110,7 @@ def paired(out, count=1000):
                 ra = json.loads(file.read_text())
                 rb = json.loads((db / file.name).read_text())
                 ta, tb = ra["calibration"]["threshold"], rb["calibration"]["threshold"]
-                ci = bootstrap(
+                ci = resample(
                     a["labels"],
                     a["score"],
                     a["groups"],

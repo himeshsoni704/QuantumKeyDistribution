@@ -211,6 +211,9 @@ def collect(bundles, prepared, protocols, split, fraction=1.0, seed=0):
 
 
 def evaluate(fit, norm, cal, job, bundle, prepared, folder, c):
+    resample = bootstrap
+    if c.get("fast_intervals"):
+        from .fast_intervals import bootstrap as resample
     ids = bundle.splits["test"]
     x, m, _ = prepared
     x = norm.transform(x[ids], m[ids])
@@ -256,7 +259,7 @@ def evaluate(fit, norm, cal, job, bundle, prepared, folder, c):
             calibration=cal[str(a)],
             metrics=met,
             per_attack=per_attack,
-            bootstrap=bootstrap(
+            bootstrap=resample(
                 y, score, bundle.groups[ids], threshold, c["bootstrap"], job["seed"]
             ),
             inference_seconds=seconds,
