@@ -1,0 +1,38 @@
+{
+  "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "sizes": [
+    2000,
+    20000,
+    200000
+  ],
+  "disclosures": [
+    5,
+    10,
+    20
+  ],
+  "tolerance": 0.04,
+  "eps_sec": 1e-10,
+  "eps_cor": 1e-12,
+  "leak_factor": 1.15,
+  "ordinary": [
+    0.01,
+    0.035
+  ],
+  "shifted": [
+    0.02,
+    0.05
+  ],
+  "train": 1000,
+  "calibration": 1000,
+  "test": 2000,
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "script": "e8e3f340ea7f800341038218c2575064c2306093a982698c0ffc01cddff5fa95",
+  "accounting": "2575c5a24a4507d886ebfca580ecdac603ecd56ddc2dfc427051d73dce10f48f"
+}
