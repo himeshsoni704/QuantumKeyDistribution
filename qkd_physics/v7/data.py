@@ -142,7 +142,7 @@ def public_views(root, p, fractions):
             },
         )
         yield f, View(
-            p, x, support, d.labels, d.groups, d.splits, audit, (n - total).sum(1)
+            p, x, support, np.array(d.labels, copy=True), d.groups, d.splits, audit, (n - total).sum(1)
         )
 
 
