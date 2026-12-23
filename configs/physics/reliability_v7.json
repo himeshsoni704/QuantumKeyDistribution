@@ -1,0 +1,14 @@
+{
+  "acquisitions":[1701,1702,1703,1704,1705,1706,1707,1708,1709,1710],
+  "generation":{"windows":50,"rounds":2000,"calibration":5000,"per_class":300},
+  "seeds":[0,1,2],
+  "models":["logistic","mlp","tcn","xgboost"],
+  "modes":["full","head","adapter"],
+  "budgets":[0.01,0.02,0.05,0.075,0.10,0.15,0.20,0.30,0.50,1.0],
+  "cal_sizes":[10,25,50,100,200,500,1000,2000,5000],
+  "alphas":[0.001,0.01,0.05],
+  "primary_disclosure":0.1,
+  "disclosures":[0.05,0.1,0.2,1.0],
+  "epochs":25,"batch":64,"lr":0.002,"aux_weight":0.1,"physics_weight":0.1,"opportunity_weight":0.1,
+  "device":"cpu","equivalence_margin":0.01
+}
