@@ -57,7 +57,10 @@ def probability_metrics(y, s):
 def ledger(path, view):
     if not path.exists():
         return None
-    df = pd.read_csv(path).set_index("group_id", verify_integrity=True)
+    df = pd.read_csv(path)
+    if not df["group_id"].is_unique:
+        raise ValueError("Duplicate group_id values")
+    df = df.set_index("group_id")
     expected = view.groups[view.splits["test"]][view.y[view.splits["test"]] == 0]
     if set(df.index) != set(expected):
         raise ValueError("Expected one independent ledger row per honest test session")
