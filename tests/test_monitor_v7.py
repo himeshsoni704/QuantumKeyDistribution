@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 import numpy as np
 import pandas as pd
 import pytest
@@ -66,8 +67,9 @@ def test_nested_and_label_blind(views):
     ids = data.budget(v, 0.1, 1)
     assert len(ids) == 5 and set(ids) <= set(data.budget(v, 0.5, 1))
     assert not set(ids) & set(v.splits["val"])
-    v.labels[:] = 0
-    assert np.array_equal(data.budget(v, 0.1, 1), ids)
+    # Build a counterfactual view instead of mutating the immutable source labels.
+    label_blind = replace(v, labels=np.zeros_like(v.labels))
+    assert np.array_equal(data.budget(label_blind, 0.1, 1), ids)
     with pytest.raises(ValueError):
         data.budget(v, 0, 1)
 
@@ -118,9 +120,18 @@ def test_frozen_source_and_checkpoint(views, tmp_path):
     z = scale.transform(v.x, v.support, False)
     np.testing.assert_allclose(models.predict(net, z, v.code)[0], scores["tcn"]["e91"])
     assert not z[..., len(data.COMMON) : len(data.NAMES)].any()
-    v.labels[:] = 0
-    v.x[v.splits["val"]] = 100
-    later, _, _ = study.source_scores(views, ps, False, 0, cfg, tmp_path)
+    # Use an isolated counterfactual target view. This keeps the source arrays
+    # untouched while testing that target labels/validation observations cannot
+    # alter frozen-source predictions on the target test split.
+    counterfactual_views = dict(views)
+    counterfactual = replace(
+        v,
+        labels=np.zeros_like(v.labels),
+        x=v.x.copy(),
+    )
+    counterfactual.x[counterfactual.splits["val"]] = 100
+    counterfactual_views["e91"] = counterfactual
+    later, _, _ = study.source_scores(counterfactual_views, ps, False, 0, cfg, tmp_path)
     for name in scores:
         np.testing.assert_array_equal(
             scores[name]["e91"][v.splits["test"]], later[name]["e91"][v.splits["test"]]
