@@ -28,7 +28,7 @@ build/tables/        10 LaTeX tables
 build/exploratory/   exploratory analyses quoted in the discussion and supplement
 ```
 
-The last step compares 111 numbers quoted in the paper with the rebuilt data. It should print `111 ok`.
+The last step compares 119 numbers quoted in the paper with the rebuilt data. It should print `119 ok`.
 
 ## Running the experiments again
 

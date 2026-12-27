@@ -31,7 +31,7 @@
 
 | Claim | Script |
 |---|---|
-| All 111 quoted numbers | `paper/check_values.py` with `results/reported_values.csv` |
+| All 119 quoted numbers | `paper/check_values.py` with `results/reported_values.csv` |
 | Equations 1 to 5 | `paper/error_model.py` |
 | QBER rule scaled over sessions, at most 8.5% false alarms | `paper/exploratory.py`, `session_scaling` |
 | Expected gain as an input for BB84 | `paper/exploratory.py`, `expected_gain` |
@@ -42,4 +42,4 @@
 
 The bootstrap intervals of the expected-gain analysis depend on the random draws. They differ from the printed ones by up to 0.003.
 
-The archived probes of the Study 1 networks recover the protocol with a balanced accuracy of 0.56 to 0.69, where chance is 0.33. A perfect score appears only in output from an earlier simulator version that the paper excludes.
+The archived probes of the Study 1 networks recover the protocol with a balanced accuracy of 0.56 to 0.69, where chance is 0.33.

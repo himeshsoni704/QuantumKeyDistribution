@@ -2,8 +2,8 @@
 
 ``results/reported_values.csv`` lists each quoted number as it is printed. This script
 computes the same number from ``build/data`` and the exploratory analyses and accepts half
-a unit in the last printed digit. The three information limits are Monte Carlo estimates
-and carry their own tolerance. The exit status is 1 if a number differs.
+a unit in the last printed digit. Four numbers were printed from random
+samples and carry their own tolerance. The exit status is 1 if a number differs.
 
 usage: python -m paper.check_values [--data build/data] [--exploratory build/exploratory]
 """
@@ -15,7 +15,8 @@ from pathlib import Path
 import pandas as pd
 from scipy import stats
 
-from .common import DIRECTIONS, PROTOCOLS, RESULTS, ROOT
+from . import simulator_checks
+from .common import DIRECTIONS, PROTOCOLS, RESULTS, ROOT, result
 
 
 def smallest_calibration_set(target_percent):
@@ -99,6 +100,16 @@ def compute(data, exploratory):
     if limit.exists():
         for r in pd.read_csv(limit).query("attack == 'all'").itertuples():
             out[f"information_limit.{r.protocol}"] = 100 * r.recall
+
+    probe = result("protocol_probe.csv")
+    for stat in ("mean", "min", "max"):
+        out[f"protocol_probe.{stat}"] = getattr(probe.balanced_accuracy, stat)()
+    out["protocol_probe.chance"] = probe.chance.mean()
+
+    for study, name in ((1, "BOTH_LEGS"), (2, "TWO_WAY")):
+        per_reflected = getattr(simulator_checks, f"RETURNED_{name}")
+        out[f"bkm07_return.study{study}.per_reflected_round"] = per_reflected
+        out[f"bkm07_return.study{study}.per_round"] = per_reflected / 2
 
     out["calibration.smallest_set_5_percent"] = smallest_calibration_set(5)
     out["calibration.smallest_set_1_percent"] = smallest_calibration_set(1)

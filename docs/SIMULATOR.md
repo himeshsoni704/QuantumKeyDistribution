@@ -26,7 +26,7 @@
 
 ## Known simplifications
 
-- **BKM07 receiver in Study 1.** The detection efficiency is applied on both legs, also to reflected photons that never reach Bob's detector. At 10 km a fraction of 0.00039 of all rounds is reflected and detected, instead of 0.0084 with two-way optics. Per reflected photon the figures are twice as large. The key error is not affected, and the Study 1 detectors do not use this count.
+- **BKM07 receiver in Study 1.** The detection efficiency is applied on both legs, also to reflected photons that never reach Bob's detector. At 10 km a round in which Bob reflects gives a detection at Alice with probability 0.00077, instead of 0.0168 with two-way optics and the same efficiency. As fractions of all rounds these are 0.00039 and 0.0084. The key error is not affected, and the Study 1 detectors do not use this count.
 - **Matched photon-number splitting.** The attack keeps Bob's click statistics unchanged only beyond about 14.1 km. Below that, it lowers the signal gain. Study 2 draws distances from 5 to 25 km, so both cases occur.
 - **E91 fair sampling.** Lost pairs are ignored, so no device-independent statement is possible.
 - **Extra depolarisation** in E91 is the same as a loss of visibility. It cannot be separated from honest noise and serves as a control.

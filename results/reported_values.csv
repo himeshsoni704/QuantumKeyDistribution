@@ -96,6 +96,10 @@ section,key,printed,tolerance
 4,calibration.smallest_set_5_percent,19,
 4,calibration.smallest_set_1_percent,99,
 4,calibration.100_sessions.far_95_percent_limit,3,
+4,protocol_probe.mean,0.62,
+4,protocol_probe.min,0.56,
+4,protocol_probe.max,0.69,
+4,protocol_probe.chance,0.33,
 supplement,expected_gain.study1.with.auc,0.774,
 supplement,expected_gain.study1.without.auc,0.635,
 supplement,expected_gain.study1.without.blocking_recall,10.9,
@@ -110,3 +114,7 @@ supplement,gated_fusion.e91,0,
 supplement,information_limit.bb84,27.3,0.3
 supplement,information_limit.bkm07,59.5,0.3
 supplement,information_limit.e91,61.7,0.3
+supplement,bkm07_return.study1.per_reflected_round,0.00077,
+supplement,bkm07_return.study2.per_reflected_round,0.0168,
+supplement,bkm07_return.study1.per_round,0.00039,0.00001
+supplement,bkm07_return.study2.per_round,0.0084,

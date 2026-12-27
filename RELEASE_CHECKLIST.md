@@ -10,7 +10,7 @@ Status on 27 December 2026. This is a release candidate. The open items at the e
 - [x] Research code is identical to the recorded commits (41 files, checked by hash)
 - [x] All 18 data tables rebuilt from the archived results
 - [x] Eight figures match the draft pixel by pixel, ten tables match its LaTeX files byte by byte
-- [x] 111 numbers quoted in the manuscript agree with the rebuilt data
+- [x] 119 numbers quoted in the manuscript agree with the rebuilt data
 - [x] Simulated BB84, BKM07 and E91 statistics agree with closed forms
 - [x] All nine experiment stages run from start to end at small scale
 - [x] Study 1 data regenerated from the seed. The E91 arrays (2,800 sessions) are identical to the archive byte for byte. For BKM07, 973 of 2,100 sessions were regenerated and for BB84 320 of 3,500, all with identical session features

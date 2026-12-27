@@ -9,7 +9,7 @@ All data are simulated. No measured or personal data are included.
 | `gate_runs.csv.gz` | Study 2: gated fusion and its baselines | 600 | `3bba242ccebbe4e2` |
 | `label_budget_gains.csv.gz` | Label budget: macro-F1 gain per matched pair | 3,240 | `49bb1f130c95031d` |
 | `protocol_probe.csv` | Archived protocol probes of the Study 1 networks | 30 | `2757086635fcce88` |
-| `reported_values.csv` | Numbers as printed in the paper | 111 | `585dad36f1097522` |
+| `reported_values.csv` | Numbers as printed in the paper | 119 | `e0301ea67ba91f03` |
 | `short_sessions.csv.gz` | The same for two sets with 64 key bits per session | 4,560 | `663651ad618e67a6` |
 | `study1_runs.csv.gz` | Study 1 and replication: one row per fit and evaluation | 1,860 | `78ad4ffe5523e172` |
 | `study1_sessions.csv.gz` | Study 1: settings, split and session features of all sessions | 8,400 | `7f01319a1d71bf88` |

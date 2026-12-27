@@ -14,6 +14,9 @@ import qkd_pipeline as sim
 from .error_model import bb84_qber, bkm07_qber, e91_qber
 
 GAIN = 1 - (1 - 1.7e-6) * math.exp(-0.48 * 0.045 * 10 ** (-0.21))
+# Probability that a round in which Bob reflects gives a detection at Alice, at 10 km.
+RETURNED_BOTH_LEGS = 10 ** (-0.21 * 2) * 0.045**2
+RETURNED_TWO_WAY = 0.98 * 10 ** (-0.21 * 2) * 0.045
 
 
 def _rate(events):
@@ -44,11 +47,10 @@ def checks(rounds=4_000_000):
     # Two independent flips make the key error. Returned photons follow the optical model,
     # with a reflection efficiency of 0.98 in two-way optics. Bob reflects half of the rounds,
     # so the rate per round is half the rate per reflected photon.
-    both_legs = 10 ** (-0.21 * 2)
     two_way = dict(optical_model="two_way", eta_bob_detector=0.045, eta_alice_detector=0.045)
     for name, detector, returned in (
-        ("efficiency on both legs (Study 1)", None, both_legs * 0.045**2),
-        ("two-way optics (Study 2)", two_way, 0.98 * both_legs * 0.045),
+        ("efficiency on both legs (Study 1)", None, RETURNED_BOTH_LEGS),
+        ("two-way optics (Study 2)", two_way, RETURNED_TWO_WAY),
     ):
         r = sim.simulate_bkm07_batch(rounds, 10, "none", 0.0, 0.0, rng=rng(4), detector=detector)
         back = r["survived"] & np.isin(r["round_type"], ["CTRL_Z", "CTRL_X"])
