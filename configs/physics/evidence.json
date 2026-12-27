@@ -1,0 +1,1 @@
+{"schemas":["common","portable_v2","full","rich_v2"],"models":["logistic","rf","mlp","tcn","physics_multibranch"],"device":"cuda","epochs":100,"batch_size":32,"seeds":[0,1,2,3,4]}

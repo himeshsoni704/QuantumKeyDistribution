@@ -1,0 +1,18 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,tikz}\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,>={Latex[length=2mm]},b/.style={draw=black!45,rounded corners=2pt,align=center,minimum height=8.5mm,inner sep=3pt},w/.style={b,text width=41mm},s/.style={b,fill=blue!7},t/.style={b,fill=orange!12}]
+\node[w] (a) {\textbf{BB84}\\one noisy step\\$Q\approx e$};
+\node[w,right=4mm of a] (k) {\textbf{BKM07}\\resend and return\\$Q=2e(1-e)$};
+\node[w,right=4mm of k] (e) {\textbf{E91}\\Werner state\\$Q=(1-V)/2$};
+\node[s,below=9mm of a,text width=41mm] (tr) {\textbf{Source protocol}\\train on honest and\\attacked sessions};
+\node[s,below=9mm of k,text width=41mm] (th) {\textbf{Source threshold}\\order statistic of honest\\source sessions};
+\node[t,below=9mm of e,text width=41mm] (te) {\textbf{Target protocol}\\score unseen sessions:\\ranking and false alarms};
+\draw[->] (tr)--(th); \draw[->] (th)--(te);
+\draw[->] (a.south)--(tr.north); \draw[->] (e.south)--(te.north); \draw[->] (k.south)--(th.north);
+\node[b,below=7mm of tr,text width=41mm] (r0) {\textbf{No target data}\\threshold unchanged};
+\node[b,below=7mm of th,text width=41mm] (r1) {\textbf{Repair 1}\\renormalise inputs on\\honest target sessions};
+\node[b,below=7mm of te,text width=41mm] (r2) {\textbf{Repair 2}\\reset threshold on\\honest target sessions};
+\draw[->] (te.south) -- ++(0,-3.2mm) -| (r0.north); \draw[->] (te.south) -- ++(0,-3.2mm) -| (r1.north); \draw[->] (te.south) -- (r2.north);
+\end{tikzpicture}
+\end{document}

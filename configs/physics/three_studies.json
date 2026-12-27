@@ -1,0 +1,10 @@
+{
+  "pilot_seeds": [731, 732, 733, 734, 735, 736],
+  "full_seeds": [841, 842, 843, 844, 845],
+  "pilot": {"windows": 10, "rounds": 2000, "calibration": 300, "per_class": 80},
+  "full": {"windows": 50, "rounds": 2000, "calibration": 1000, "per_class": 300},
+  "model_seed": 11,
+  "pilot_epochs": 60,
+  "full_epochs": 100,
+  "evidence": "configs/physics/evidence.json"
+}
