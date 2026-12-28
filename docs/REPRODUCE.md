@@ -20,6 +20,8 @@ Times are from a Linux machine with four CPU cores and no GPU.
 
 ## Experiments
 
+`python -m roadmap.run_all` runs all stages below after the follow-up experiments, see [RUN_ALL.md](RUN_ALL.md).
+
 `python -m experiments.run STAGE --root runs --dry-run` prints the exact commands.
 
 | Stage | Seeds | Settings | Paper |
@@ -40,7 +42,7 @@ All detectors of Study 1 use AdamW with learning rate 0.001, batch size 32, at m
 
 The launcher leaves out regimes that the paper does not report, such as few-shot training in Study 1. The archived runs contained them.
 
-A finished step leaves a file `NAME.done` next to its output folder and is skipped on the next call. An interrupted Study 1 stage continues where it stopped. An interrupted Study 2 step refuses the half-written folder, which then has to be removed by hand.
+A finished step leaves a file `NAME.done` next to its output folder and is skipped on the next call. An interrupted Study 1 stage continues where it stopped. An interrupted Study 2 step starts again, and its half-written folder is renamed to `NAME.interrupted1`.
 
 ### Measured cost
 

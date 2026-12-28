@@ -145,6 +145,13 @@ def main():
         if marker.exists():
             print("already done", flush=True)
             continue
+        if args.stage == "study2" and out.exists():
+            # These programs refuse an existing folder. An interrupted one is kept aside.
+            number = 1
+            while (aside := out.with_name(f"{out.name}.interrupted{number}")).exists():
+                number += 1
+            out.rename(aside)
+            print(f"moved the interrupted folder to {aside.name}", flush=True)
         args.root.mkdir(parents=True, exist_ok=True)
         subprocess.run([sys.executable, *command], cwd=ROOT, check=True)
         marker.touch()

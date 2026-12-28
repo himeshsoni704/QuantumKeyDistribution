@@ -41,12 +41,22 @@ python -m experiments.compare --root runs               # new results against th
 
 [docs/REPRODUCE.md](docs/REPRODUCE.md) lists the stages, seeds, settings, hardware and expected agreement.
 
+## Running all open experiments
+
+```bash
+python -m roadmap.run_all --trial   # tiny run of every part
+python -m roadmap.run_all           # everything, can be stopped and continued
+```
+
+These are follow-up experiments. Their results are not in the paper. [docs/RUN_ALL.md](docs/RUN_ALL.md) explains the parts, the running time and the file to send back. [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md) fixes the main analysis in advance.
+
 ## Contents
 
 | Path | Contents |
 |---|---|
 | `paper/` | Error model, statistics, figures, tables and number check |
 | `experiments/` | Data generation, launcher for all experiments, comparison with the archive |
+| `roadmap/` | Follow-up experiments of the research roadmap and the program that runs everything |
 | `qkd_pipeline.py` | Simulator of the three protocols and their attacks |
 | `qkd_transfer/`, `run_transfer_study.py` | Study 1 detectors and transfer regimes |
 | `qkd_cross_protocol/` | Further architectures and threshold reset |
