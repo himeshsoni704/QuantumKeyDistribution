@@ -1,6 +1,6 @@
 # Plan for experiment E1, fixed before the data exist
 
-Date: 28 December 2026. The Git commit that adds this file dates it. No session with the seeds below had been simulated at that time. Trial runs use other seeds.
+Date: 28 December 2026, changed on 1 January 2027 (see the last section). The Git commits date both versions. No session with the seeds below had been simulated at that time. Trial runs use other seeds.
 
 The equivalence margin and the choice of the primary comparison are proposals of the person who wrote the code. The authors may change them, but only before the first real run and in a new commit.
 
@@ -19,8 +19,8 @@ Does the error formula predict the false-alarm rate of a QBER threshold that is 
 
 - Rule: total QBER of the session against the 1% threshold of the source protocol.
 - Outcome: observed minus predicted false-alarm rate, in each of the six transfer directions. The prediction is equation (5) of the paper with the measured source threshold. Nothing is fitted to target data.
-- Claim: the formula holds in a direction if the difference is equivalent to zero within 5 points. Test: two one-sided t tests over the ten datasets, Holm correction over the six directions, level 5%.
-- The formula fails in a direction if the 95% interval of the difference lies outside the margin. Anything else is undecided.
+- Claim: the formula holds in a direction if the difference is equivalent to zero within 2 points. Test: two one-sided t tests over the ten datasets, Holm correction over the six directions, level 5%.
+- The formula fails in a direction if the 95% interval of the difference lies outside the margin. Anything else is undecided. If all ten differences are equal, the test has no scatter to use and the mean alone decides.
 
 `configs/e1_predictions.csv` holds the rates that follow from the formula alone, with predicted thresholds as well. At the 1% target it gives 36.9% for BB84 to BKM07 and 44.5% for E91 to BKM07. These are compared with the results in a second step.
 
@@ -38,4 +38,12 @@ Does the error formula predict the false-alarm rate of a QBER threshold that is 
 
 ## What was known before
 
-The formula was written after Study 1 and Study 2 were analysed. During development the monitors of E3, H3, H4 and O2 were tried on dataset 841 of Study 2, and timing and analysis of E1 were tried on one pilot dataset with seed 777 and the full design. On the pilot, the false-alarm rate of the QBER rule lay within 0.8 points of the prediction in all six directions at the 1% target. The margin of 5 points had been chosen before. Neither dataset is part of E1.
+The formula was written after Study 1 and Study 2 were analysed. During development the monitors of E3, H3, H4 and O2 were tried on dataset 841 of Study 2, and timing and analysis of E1 were tried on one pilot dataset with seed 777 and the full design. On the pilot, the false-alarm rate of the QBER rule lay within 0.8 points of the prediction in all six directions at the 1% target. The first margin of 5 points had been chosen before the pilot. Neither dataset is part of E1.
+
+## Changes of 1 January 2027, before the first full run
+
+The person who runs the study approved both changes. No result of a full run was available when they were made.
+
+- The equivalence margin is 2 points instead of 5. This is stricter. It matches the limit used for E2. The pilot result above was known when the margin was changed. In 20 synthetic repeats, drawn from the formula itself and without any E1 seed, the 95% interval lay within 2 points in 19 of 20 cases for BB84 to BKM07 and for E91 to BKM07.
+- The analysis no longer loses the corrected p-values of all directions when one direction has no scatter. This is expected for BKM07 to E91, where the observed and the predicted rate are both practically zero. The simulated data are not affected.
+- Only BB84 to BKM07 and E91 to BKM07 test the formula strongly. E91 to BB84 is a weak test. The predicted rate of the other three directions is almost zero.

@@ -28,7 +28,7 @@ COUNTS = dict(train=(300, 300), val=(75, 75), cal_A=(200, 50), cal_B=(1000, 0), 
 TRIAL = dict(train=(30, 30), val=(12, 12), cal_A=(20, 6), cal_B=(120, 0), test=(40, 12))
 SEEDED = ("rf", "mlp", "tcn")
 LEARNED = ("logistic", "rf", "boosting", "mlp", "tcn")
-MARGIN = 0.05
+MARGIN = 0.02
 PREDICTIONS = REPOSITORY / "configs" / "e1_predictions.csv"
 
 
@@ -179,8 +179,9 @@ def primary(results, rounds):
     for (alpha, source, target), g in rule.groupby(["alpha", "source", "target"]):
         mean, low, high, _ = paired_t(g.difference)
         n, error = len(g), g.difference.std(ddof=1) / np.sqrt(len(g))
-        # Two one-sided tests against the margin of five points.
-        p = np.nan
+        # Two one-sided tests against the margin of two points.
+        # No scatter at all: the test is decided by the mean alone.
+        p = 0.0 if abs(mean) < MARGIN else 1.0
         if error > 0:
             p = max(stats.t.sf((mean + MARGIN) / error, n - 1), stats.t.cdf((mean - MARGIN) / error, n - 1))
         rows.append(

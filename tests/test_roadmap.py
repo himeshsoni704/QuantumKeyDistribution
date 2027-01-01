@@ -96,6 +96,21 @@ def test_primary_analysis_recovers_a_perfect_prediction():
     assert len(main) == 6 and main.within_margin.all() and (main.p_equivalence_holm < 0.05).all()
 
 
+def test_primary_analysis_survives_a_direction_without_scatter():
+    rng, rows = np.random.default_rng(0), []
+    taus = dict(bb84=0.0667, bkm07=0.1262, e91=0.0605)
+    for dataset in range(10):
+        for source, target in e1.PAIRS:
+            # BKM07 to E91 is zero in every dataset, as expected in the real run.
+            exact = far(*study2()[target], taus[source])
+            value = 0.0 if exact < 1e-3 else exact + rng.normal(0, 0.005)
+            keys = dict(dataset=dataset, model="qber", procedure="source threshold", alpha=0.01)
+            rows.append(dict(keys, source=source, target=target, threshold=taus[source], far=value))
+    _, table = e1.primary(pd.DataFrame(rows), 100_000)
+    main = table[table.primary]
+    assert len(main) == 6 and (main.p_equivalence_holm < 0.05).all() and main.within_margin.all()
+
+
 @pytest.mark.parametrize("protocol", ["bb84", "bkm07", "e91"])
 def test_drift_term_describes_the_simulator(protocol):
     bits, drift, width = 250, 1.0, 1.0
