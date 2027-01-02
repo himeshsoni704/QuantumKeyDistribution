@@ -1,6 +1,6 @@
 # Running all open experiments
 
-One command runs the 14 experiments of the research roadmap, the transfer game G1 and the runs behind the paper that this release had not repeated at full size.
+One command runs the 14 experiments of the research roadmap, the transfer game G1, the BKM07 definition test B1 and the runs behind the paper that this release had not repeated at full size.
 
 ## Setup
 
@@ -49,6 +49,7 @@ python -m roadmap.run_all              # everything
 | `L2` | Do larger networks, pretraining or a GAN transfer better? | `L2_means.csv` |
 | `L3` | Small game between monitor and attacker. **Proxy payoff, see below** | `L3_PROXY_game.csv` |
 | `G1` | How much better does an attacker do when the monitor comes from another protocol? **Proxy payoff, see below** | `G1_PROXY_cost_of_transfer.csv` |
+| `B1` | Does the BKM07 transfer result depend on how the key error is counted? Plan in `docs/BKM07_DEFINITION_PLAN.md` | `B1_primary.csv`, `B1_PROXY_game.csv` |
 | `paper_...` | Study 1, Study 2 and label budget, see `docs/REPRODUCE.md` | folder `runs/paper/` |
 
 After the run, `python -m experiments.compare --root runs/paper` compares the repeated runs with the archive.

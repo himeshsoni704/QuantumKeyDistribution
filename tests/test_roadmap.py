@@ -12,7 +12,7 @@ from paper.common import ROOT
 from paper.error_model import far, study2
 from qkd_physics.diagnostics import fixed_run
 from qkd_physics.loss_pilot import run as loss_pilot
-from roadmap import e1, e2, e3, g1, h1, h1_advance, h1_explore, h1_public, h2, h3, h5, l3, monitors, o3, run_all, sessions
+from roadmap import b1, e1, e2, e3, g1, h1, h1_advance, h1_explore, h1_public, h2, h3, h5, l3, monitors, o3, run_all, sessions
 from roadmap.common import Run, alarm_row, write_table
 
 COUNTS = dict(train=(24, 12), val=(8, 6), cal_A=(8, 4), cal_B=(30, 0), test=(12, 6))
@@ -374,3 +374,60 @@ def test_threshold_before_any_honest_reading():
     tau = h1_advance.advance(known, later.level, 0.05)
     assert abs((later.q > tau).mean() - 0.05) < 0.015
     assert h1_advance.chance(15, [300], [300], 0.05) > 0.2 > 0.001 > h1_advance.chance(60, [300], [300], 0.05)
+
+
+def test_bkm07_definitions_plan_is_fixed():
+    assert not set(b1.SEEDS) & (set(e1.SEEDS) | set(e1.TRIAL_SEEDS) | set(b1.TRIAL_SEEDS))
+    pd.testing.assert_frame_equal(pd.read_csv(b1.PREDICTIONS), b1.predictions(), rtol=1e-3, atol=1e-6)
+    text = (ROOT / "docs" / "BKM07_DEFINITION_PLAN.md").read_text()
+    assert str(b1.SEEDS[0]) in text and str(b1.SEEDS[-1]) in text
+    # The returned bit is the definition of E1, so its predictions are those of E1.
+    both = b1.predictions().query("definition == 'returned'").merge(e1.predictions(), on=["alpha", "source", "target"])
+    assert len(both) == 10
+    np.testing.assert_allclose(both.predicted_far_x, both.predicted_far_y, atol=1e-12)
+
+
+def test_bkm07_definitions_follow_their_error_laws():
+    e, rounds = 0.04, 400_000
+    noise = dict(error=e, visibility=0.95, distance=5.0)
+    names = list(sim.FEATURES)
+
+    def errors(attack, strength):
+        num, den = sessions.simulate(("bkm07", [(attack, strength)], noise, 3, rounds))
+        return {k: v[0] for k, v in b1.error_rates("bkm07", num[None], den[None], names).items()}
+
+    honest = errors("none", 0.0)
+    assert honest["sent"] == pytest.approx(e, abs=0.01)
+    assert honest["returned"] == pytest.approx(2 * e * (1 - e), abs=0.013)
+    assert honest["ctrl"] == pytest.approx(2 * e * (1 - e), abs=0.008)
+    # An attack on the way back leaves the sent-bit error alone and raises the two others.
+    attacked = errors("return_attack", 1.0)
+    assert attacked["sent"] == pytest.approx(e, abs=0.01)
+    assert min(attacked["returned"], attacked["ctrl"]) > 0.25
+
+
+def test_bkm07_information_about_both_bits():
+    """Count all cases: is a leg attacked, and does Eve use the key basis (0) there?"""
+    for family, share in dict(symmetric_attack=1, asymmetric_attack=0.25, return_attack=0).items():
+        for s in (0.2, 1.0):
+            bob = alice = 0
+            for forward, first, back, second in np.ndindex(2, 2, 2, 2):
+                f = share * s
+                p = (f if forward else 1 - f) * (s if back else 1 - s) / 4
+                read, read_back = forward and first == 0, back and second == 0
+                bob += p * bool(read or read_back)
+                # A forward measurement in the other basis makes Bob's bit independent of Alice's.
+                alice += p * bool(read or (read_back and not forward))
+            assert b1.information(family, s, 1.0, "bit of Bob") == pytest.approx(bob)
+            assert b1.information(family, s, 1.0, "bit sent by Alice") == pytest.approx(alice)
+        if family != "return_attack":
+            assert b1.information(family, 0.3, 0.5, "bit of Bob") == g1.information("bkm07", family, 0.3, 0.5)
+
+
+def test_bkm07_swapped_dataset(cohort, tmp_path):
+    new = sessions.load(b1.swapped(cohort, tmp_path, "ctrl"))["bkm07"]
+    old = sessions.load(cohort)["bkm07"]
+    j = list(old.names).index("qber_key")
+    k, n = b1.pooled(old.num, old.den, list(old.names), ("qber_zc", "qber_xc"))
+    np.testing.assert_array_equal(new.num[..., j], k)
+    np.testing.assert_array_equal(new.den[..., j], n)

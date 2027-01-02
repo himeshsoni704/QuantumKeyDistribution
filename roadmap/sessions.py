@@ -41,7 +41,9 @@ def record(protocol, attack, strength, noise, rng, rounds):
     if protocol == "bkm07":
         detector = dict(optical_model="two_way", eta_bob_detector=0.2, eta_alice_detector=0.2)
         detector.update(bob_dark=1.7e-6, alice_dark=1.7e-6)
-        forward = 0.25 * strength if attack == "asymmetric_attack" else strength
+        # "return_attack" leaves the forward leg alone. Only B1 uses it.
+        share = dict(asymmetric_attack=0.25, return_attack=0.0)
+        forward = share.get(attack, 1.0) * strength
         return sim.simulate_bkm07_batch(
             *(rounds, noise["distance"], mode, forward, strength),
             rng=rng,

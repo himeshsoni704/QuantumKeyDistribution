@@ -40,6 +40,7 @@ ROADMAP = dict(
     L2="larger networks, pretraining and a GAN",
     L3="small game with a PROXY payoff",
     G1="game with monitors moved between protocols. PROXY payoff",
+    B1="two ways to count the BKM07 key error, on new data",
 )
 # The runs behind the paper, by stage of ``experiments.run``.
 PAPER = (
