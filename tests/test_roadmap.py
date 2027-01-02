@@ -12,7 +12,7 @@ from paper.common import ROOT
 from paper.error_model import far, study2
 from qkd_physics.diagnostics import fixed_run
 from qkd_physics.loss_pilot import run as loss_pilot
-from roadmap import e1, e2, e3, g1, h1, h2, h3, h5, l3, monitors, o3, run_all, sessions
+from roadmap import e1, e2, e3, g1, h1, h1_public, h2, h3, h5, l3, monitors, o3, run_all, sessions
 from roadmap.common import Run, alarm_row, write_table
 
 COUNTS = dict(train=(24, 12), val=(8, 6), cal_A=(8, 4), cal_B=(30, 0), test=(12, 6))
@@ -316,3 +316,30 @@ def test_every_part_has_a_module_and_a_command(tmp_path):
         assert run_all.child(run, name, None)[0] == "-m"
     for name in run_all.ROADMAP:
         assert (ROOT / "roadmap" / f"{name.lower()}.py").exists()
+
+
+def test_public_measurements(tmp_path):
+    rng = np.random.default_rng(3)
+    levels = np.repeat(np.arange(5, 15, 0.5), 200)
+    rate = 0.01 + 0.002 * (levels - 5)
+
+    def table(rate, bits):
+        return pd.DataFrame(dict(VOA_dB=levels, QBER=rng.binomial(bits, rate) / bits))
+
+    table(rate, 2000).to_csv(tmp_path / "characterisation_new_full_sweep.csv", index=False)
+    (found, note) = h1_public.read(tmp_path / "characterisation_new_full_sweep.csv")
+    assert list(found) == ["new"] and note["rows"] == len(levels)
+    names = dict(VOA_dB="level", QBER="q")
+    old, other = table(rate + 0.003, 3000).rename(columns=names), table(rate, 1000).rename(columns=names)
+    cases, _, decision = h1_public.summary(
+        h1_public.compare({"old": old}, {"new": found["new"], "other": other})
+    )
+    assert cases.informative.any()
+    assert cases[cases.informative].error_formula.max() < 0.05
+    assert decision[decision.rule == "formula"].mean_error.max() < 0.03
+    # Percent values and runs are recognised.
+    runs = table(rate, 2000).assign(Run=np.arange(len(levels)) % 2)
+    runs.QBER = 100 * rate
+    runs.to_csv(tmp_path / "runs.csv", index=False)
+    found, _ = h1_public.read(tmp_path / "runs.csv")
+    assert len(found) == 2 and max(g.q.max() for g in found.values()) < 0.05
