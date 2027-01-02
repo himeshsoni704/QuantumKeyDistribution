@@ -12,7 +12,7 @@ from paper.common import ROOT
 from paper.error_model import far, study2
 from qkd_physics.diagnostics import fixed_run
 from qkd_physics.loss_pilot import run as loss_pilot
-from roadmap import e1, e2, e3, g1, h1, h1_public, h2, h3, h5, l3, monitors, o3, run_all, sessions
+from roadmap import e1, e2, e3, g1, h1, h1_explore, h1_public, h2, h3, h5, l3, monitors, o3, run_all, sessions
 from roadmap.common import Run, alarm_row, write_table
 
 COUNTS = dict(train=(24, 12), val=(8, 6), cal_A=(8, 4), cal_B=(30, 0), test=(12, 6))
@@ -343,3 +343,19 @@ def test_public_measurements(tmp_path):
     runs.to_csv(tmp_path / "runs.csv", index=False)
     found, _ = h1_public.read(tmp_path / "runs.csv")
     assert len(found) == 2 and max(g.q.max() for g in found.values()) < 0.05
+
+
+def test_random_halves_undo_sorting():
+    """Readings sorted by QBER break the planned split and not the random one."""
+    rng = np.random.default_rng(3)
+
+    def recording(shift):
+        rows = [(v, rng.binomial(4000, q + shift) / 4000) for v, q in ((10, 0.03), (12, 0.04), (14, 0.05)) for _ in range(300)]
+        return pd.DataFrame(rows, columns=["level", "q"])
+
+    source, target = recording(0), recording(0.006).sort_values(["level", "q"])
+    planned = h1_public.compare({"a": source}, {"b": target})
+    repeat = h1_explore.explore({"a": source}, {"b": target}, splits=5)
+    worst = (planned.formula - planned.observed).abs().max()
+    assert (repeat.formula - repeat.observed).abs().groupby(repeat.variant).mean().max() < 0.02 < worst
+    assert set(repeat.variant) == {"A", "B"}

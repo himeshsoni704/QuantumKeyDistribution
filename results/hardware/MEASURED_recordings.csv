@@ -1,0 +1,29 @@
+target,readings,ranges,alpha,error_formula,error_one_rate,error_normal,cases,largest_error
+clavis3,769,0,0.01,,,,,
+toshiba_research_3runs 1,220,0,0.01,,,,,
+toshiba_research_3runs 2,179,0,0.01,,,,,
+toshiba_research_3runs 3,201,0,0.01,,,,,
+baseline_no_signal_no_added_fibre,471,1,0.01,0.02669222934818999,0.2222222222222222,0.14345926055991443,1.0,0.02669222934818999
+baseline_no_signal_50km_added_fibre,372,0,0.01,,,,,
+roadm_3dbm_injected_signal_no_added_fibre,400,1,0.01,0.015523063452041519,0.25,0.14395074484406573,1.0,0.015523063452041519
+roadm_3dbm_injected_signal_50km_added_fibre,354,0,0.01,,,,,
+roadm_7dbm_injected_signal_no_added_fibre,354,0,0.01,,,,,
+roadm_7dbm_injected_signal_50km_added_fibre,348,0,0.01,,,,,
+roadm_9dbm_injected_signal_no_added_fibre,319,0,0.01,,,,,
+roadm_9dbm_injected_signal_50km_added_fibre,357,0,0.01,,,,,
+roadm_12dbm_injected_signal_no_added_fibre,566,1,0.01,0.47040305958609757,0.47040305958609757,0.47108198744526536,1.0,0.47040305958609757
+roadm_12dbm_injected_signal_50km_added_fibre,326,0,0.01,,,,,
+clavis3,769,0,0.05,,,,,
+toshiba_research_3runs 1,220,0,0.05,,,,,
+toshiba_research_3runs 2,179,0,0.05,,,,,
+toshiba_research_3runs 3,201,0,0.05,,,,,
+baseline_no_signal_no_added_fibre,471,1,0.05,0.0025252525251960867,0.2222222222222222,0.02279871134251843,1.0,0.0025252525251960867
+baseline_no_signal_50km_added_fibre,372,0,0.05,,,,,
+roadm_3dbm_injected_signal_no_added_fibre,400,1,0.05,8.659739592076221e-15,0.25,0.011522825235015799,1.0,8.659739592076221e-15
+roadm_3dbm_injected_signal_50km_added_fibre,354,0,0.05,,,,,
+roadm_7dbm_injected_signal_no_added_fibre,354,0,0.05,,,,,
+roadm_7dbm_injected_signal_50km_added_fibre,348,0,0.05,,,,,
+roadm_9dbm_injected_signal_no_added_fibre,319,0,0.05,,,,,
+roadm_9dbm_injected_signal_50km_added_fibre,357,0,0.05,,,,,
+roadm_12dbm_injected_signal_no_added_fibre,566,1,0.05,0.7962506704323085,0.7962506704323085,0.7977244265138235,1.0,0.7962506704323085
+roadm_12dbm_injected_signal_50km_added_fibre,326,0,0.05,,,,,

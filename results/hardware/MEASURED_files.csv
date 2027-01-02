@@ -1,0 +1,15 @@
+file,rows,left_out,columns
+characterisation_clavisxgr_full_sweep.csv,23409,0,System|Fibre_km|VOA_dB|QBER|SecureKeyRate_bps
+characterisation_toshiba_production_full_sweep.csv,17274,0,System|Fibre_km|VOA_dB|QBER|SecureKeyRate_bps
+characterisation_clavis3_full_sweep.csv,769,0,System|Fibre_km|VOA_dB|QBER|SecureKeyRate_bps
+characterisation_toshiba_research_3runs.csv,663,63,System|Fibre_km|Run|VOA_dB|QBER|SecureKeyRate_bps
+baseline_no_signal_no_added_fibre_full_sweep.csv,471,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+baseline_no_signal_50km_added_fibre_full_sweep.csv,372,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_3dbm_injected_signal_no_added_fibre_full_sweep.csv,400,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_3dbm_injected_signal_50km_added_fibre_full_sweep.csv,354,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_7dbm_injected_signal_no_added_fibre_full_sweep.csv,354,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_7dbm_injected_signal_50km_added_fibre_full_sweep.csv,348,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_9dbm_injected_signal_no_added_fibre_full_sweep.csv,319,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_9dbm_injected_signal_50km_added_fibre_full_sweep.csv,357,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_12dbm_injected_signal_no_added_fibre_full_sweep.csv,566,0,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
+roadm_12dbm_injected_signal_50km_added_fibre_full_sweep.csv,352,26,Noise_dBm|Sweep_km|VOA_dB|QBER|SecureKeyRate_bps
