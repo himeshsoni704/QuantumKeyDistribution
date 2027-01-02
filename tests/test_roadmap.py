@@ -12,7 +12,7 @@ from paper.common import ROOT
 from paper.error_model import far, study2
 from qkd_physics.diagnostics import fixed_run
 from qkd_physics.loss_pilot import run as loss_pilot
-from roadmap import e1, e2, e3, g1, h1, h1_explore, h1_public, h2, h3, h5, l3, monitors, o3, run_all, sessions
+from roadmap import e1, e2, e3, g1, h1, h1_advance, h1_explore, h1_public, h2, h3, h5, l3, monitors, o3, run_all, sessions
 from roadmap.common import Run, alarm_row, write_table
 
 COUNTS = dict(train=(24, 12), val=(8, 6), cal_A=(8, 4), cal_B=(30, 0), test=(12, 6))
@@ -359,3 +359,18 @@ def test_random_halves_undo_sorting():
     worst = (planned.formula - planned.observed).abs().max()
     assert (repeat.formula - repeat.observed).abs().groupby(repeat.variant).mean().max() < 0.02 < worst
     assert set(repeat.variant) == {"A", "B"}
+
+
+def test_threshold_before_any_honest_reading():
+    """The law of earlier recordings gives the intended rate on a later one of the same system."""
+    rng, truth = np.random.default_rng(5), np.log([0.02, 1e-4])
+
+    def recording(levels):
+        q = rng.binomial(12000, h1_advance.law(levels, truth)) / 12000
+        return pd.DataFrame(dict(level=levels, q=q))
+
+    known = [h1_advance.learn(recording(np.repeat(np.arange(6, 28, 0.1), 3))) for _ in range(2)]
+    later = recording(np.repeat([9.0, 12.0, 24.0], 4000))
+    tau = h1_advance.advance(known, later.level, 0.05)
+    assert abs((later.q > tau).mean() - 0.05) < 0.015
+    assert h1_advance.chance(15, [300], [300], 0.05) > 0.2 > 0.001 > h1_advance.chance(60, [300], [300], 0.05)

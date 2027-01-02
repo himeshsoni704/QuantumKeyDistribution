@@ -6,7 +6,7 @@ Status on 28 December 2026. This is a release candidate. The open items at the e
 
 - [x] Clean environment from `requirements.txt`, Python 3.13.18, Linux, CPU only
 - [x] All imports, configurations and command-line programs load
-- [x] Test suite: 187 passed, 0 failed (109 existing tests, 42 for the paper, 36 for the follow-up experiments)
+- [x] Test suite: 188 passed, 0 failed (109 existing tests, 42 for the paper, 37 for the follow-up experiments)
 - [x] Research code is identical to the recorded commits (41 files, checked by hash)
 - [x] All 18 data tables rebuilt from the archived results
 - [x] Eight figures match the draft pixel by pixel, ten tables match its LaTeX files byte by byte
