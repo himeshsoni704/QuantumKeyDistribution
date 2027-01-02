@@ -39,4 +39,12 @@ One run. All cases are reported. Only reading code may change, and the change is
 
 ## Changes
 
-None.
+None before or during the run.
+
+## Result, added after the run on 2 January 2027
+
+**Primary outcome: not passed.** A threshold set in advance for 5% flagged 21.0, 28.6 and 15.2% of the honest `baseline` readings at 9, 12 and 15 dB. Mean error 16.6 points, upper limit 27.9. All rows of the 25-sample file occur in the full sweep, so it left the primary outcome by the rule above, and only three cases remain.
+
+**Secondary.** The one-rate rule (17.2 points) and the threshold of the production system (17.5) were no better. A threshold measured on `baseline` kept its rate in all seven files with jumps of the attenuation: 1.6 to 6.1% at a 5% target, no Holm-adjusted p below 1. At the thresholds set in advance, an added intercept-resend attack would be seen in 90% of the readings from a share of about 2 to 3% at 9 to 15 dB. Those thresholds flag too many honest readings, so this is the favourable case.
+
+**Why it failed (looked at afterwards).** The earlier runs predicted the mean error rate well: 2.03, 2.10 and 2.25% against 2.03, 2.20 and 2.21% measured. They did not predict the scatter. Their neighbouring readings imply about 13,500 bits per reading, the `baseline` readings 2,300 to 3,400, so the real scatter is about twice as wide. The files do not state the number of bits or the time per reading. With the scatter taken from `baseline`, the formula gives 7.7% on average over the seven other files (1.0 to 12.5%).

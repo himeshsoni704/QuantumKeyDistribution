@@ -1,0 +1,14 @@
+file,rows,left_out,rising
+characterisation_toshiba_research_3runs.csv,663.0,63.0,0.0
+characterisation_toshiba_production_full_sweep.csv,17274.0,0.0,0.5193448012681265
+characterisation_perturbation_baseline.csv,315.0,0.0,0.4935897435897436
+characterisation_perturbation_20s_settling.csv,312.0,0.0,0.5469255663430421
+characterisation_perturbation_5s_settling.csv,312.0,0.0,0.5501618122977346
+characterisation_perturbation_2s_settling.csv,312.0,0.0,0.6181229773462783
+characterisation_perturbation_1s_settling.csv,312.0,0.0,0.5792880258899676
+characterisation_perturbation_continuous.csv,312.0,0.0,0.598705501618123
+characterisation_perturbation_continuous_noisy.csv,312.0,0.0,0.6019417475728155
+characterisation_perturbation_random.csv,312.0,0.0,0.56957928802589
+characterisation_toshiba_production_25samples.csv,6024.0,0.0,0.5108075393394432
+"25_samples 30 to 35 dB: 25 readings, not used",25.0,,
+share of 25-sample rows also in the full sweep,1.0,,

@@ -1,0 +1,59 @@
+recording,where,alpha,smallest_share
+baseline,9 dB,0.05,0.022
+baseline,9 dB,0.01,0.026000000000000002
+baseline,12 dB,0.05,0.019
+baseline,12 dB,0.01,0.023
+baseline,15 dB,0.05,0.023
+baseline,15 dB,0.01,0.027
+20s_settling,9 dB,0.05,0.027
+20s_settling,9 dB,0.01,0.03
+20s_settling,12 dB,0.05,0.022
+20s_settling,12 dB,0.01,0.026000000000000002
+20s_settling,15 dB,0.05,0.022
+20s_settling,15 dB,0.01,0.026000000000000002
+5s_settling,9 dB,0.05,0.026000000000000002
+5s_settling,9 dB,0.01,0.029
+5s_settling,12 dB,0.05,0.019
+5s_settling,12 dB,0.01,0.023
+5s_settling,15 dB,0.05,0.022
+5s_settling,15 dB,0.01,0.025
+2s_settling,9 dB,0.05,0.026000000000000002
+2s_settling,9 dB,0.01,0.029
+2s_settling,12 dB,0.05,0.024
+2s_settling,12 dB,0.01,0.027
+2s_settling,15 dB,0.05,0.021
+2s_settling,15 dB,0.01,0.025
+1s_settling,9 dB,0.05,0.025
+1s_settling,9 dB,0.01,0.029
+1s_settling,12 dB,0.05,0.018000000000000002
+1s_settling,12 dB,0.01,0.022
+1s_settling,15 dB,0.05,0.018000000000000002
+1s_settling,15 dB,0.01,0.022
+continuous,9 dB,0.05,0.022
+continuous,9 dB,0.01,0.026000000000000002
+continuous,12 dB,0.05,0.023
+continuous,12 dB,0.01,0.026000000000000002
+continuous,15 dB,0.05,0.018000000000000002
+continuous,15 dB,0.01,0.022
+continuous_noisy,9 dB,0.05,0.027
+continuous_noisy,9 dB,0.01,0.031
+continuous_noisy,12 dB,0.05,0.019
+continuous_noisy,12 dB,0.01,0.022
+continuous_noisy,15 dB,0.05,0.02
+continuous_noisy,15 dB,0.01,0.024
+random,9 dB,0.05,0.02
+random,9 dB,0.01,0.024
+random,12 dB,0.05,0.018000000000000002
+random,12 dB,0.01,0.021
+random,15 dB,0.05,0.017
+random,15 dB,0.01,0.021
+25_samples,5 to 10 dB,0.05,0.015
+25_samples,5 to 10 dB,0.01,0.018000000000000002
+25_samples,10 to 15 dB,0.05,0.014
+25_samples,10 to 15 dB,0.01,0.017
+25_samples,15 to 20 dB,0.05,0.019
+25_samples,15 to 20 dB,0.01,0.023
+25_samples,20 to 25 dB,0.05,0.034
+25_samples,20 to 25 dB,0.01,0.039
+25_samples,25 to 30 dB,0.05,0.094
+25_samples,25 to 30 dB,0.01,0.105
