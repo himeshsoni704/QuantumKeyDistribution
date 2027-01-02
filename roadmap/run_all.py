@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .common import REPOSITORY, Run, code_version, save_json
 
-# In this order. E3, H3, H4, O1, O2, O3, L1, L2 and L3 read the data of E1.
+# In this order. E3, H3, H4, O1, O2, O3, L1, L2, L3 and G1 read the data of E1.
 ROADMAP = dict(
     E1="transfer on ten new datasets, predictions fixed in advance",
     E2="limits of the error formula",
@@ -39,6 +39,7 @@ ROADMAP = dict(
     L1="weight of a physics loss",
     L2="larger networks, pretraining and a GAN",
     L3="small game with a PROXY payoff",
+    G1="game with monitors moved between protocols. PROXY payoff",
 )
 # The runs behind the paper, by stage of ``experiments.run``.
 PAPER = (

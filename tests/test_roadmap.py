@@ -12,7 +12,7 @@ from paper.common import ROOT
 from paper.error_model import far, study2
 from qkd_physics.diagnostics import fixed_run
 from qkd_physics.loss_pilot import run as loss_pilot
-from roadmap import e1, e2, e3, h1, h2, h3, h5, l3, monitors, o3, run_all, sessions
+from roadmap import e1, e2, e3, g1, h1, h2, h3, h5, l3, monitors, o3, run_all, sessions
 from roadmap.common import Run, alarm_row, write_table
 
 COUNTS = dict(train=(24, 12), val=(8, 6), cal_A=(8, 4), cal_B=(30, 0), test=(12, 6))
@@ -237,6 +237,37 @@ def test_information_of_an_attacker():
 def test_game_solver():
     for row in l3.solver_check():
         assert row["found_value"] == pytest.approx(row["exact_value"], abs=1e-9)
+
+
+def test_transfer_game_solver():
+    for row in g1.solver_check():
+        assert row["found_value"] == pytest.approx(row["exact_value"], abs=1e-9)
+        assert row["gap"] < 1e-9
+
+
+def test_transfer_game_information():
+    assert g1.information("bb84", "intercept_resend", 1.0, 1.0) == 0.5
+    assert g1.information("bkm07", "symmetric_attack", 1.0, 1.0) == 0.75
+    # E91 from the simulator: Eve's outcome against Alice's bit at the key settings.
+    total = 0
+    for a, b in sim.KEY_PAIRS:
+        for angle in sim.EVE_BASES:
+            p = sim.joint_probs(sim.RHO_SINGLET, sim.ALICE_ANGLES[a], angle)
+            joint = np.array([[p[x, y] for y in (1, -1)] for x in (1, -1)])
+            part = joint / np.outer(joint.sum(1), joint.sum(0))
+            total += (joint * np.log2(np.where(joint > 1e-12, part, 1))).sum() / 8
+    assert g1.information("e91", "intercept_resend", 1.0, 1.0) == pytest.approx(total)
+
+
+def test_transfer_game_prefers_a_better_monitor():
+    known, far = np.array([0.1, 0.5]), np.full((2, 2), 0.01)
+    detected = np.repeat([[[0.1, 0.2], [0.6, 0.9]]], 2, axis=0)
+    weak, _ = g1.play(np.array([0]), detected, far, known, 0.01)
+    good, _ = g1.play(np.array([1]), detected, far, known, 0.01)
+    assert (weak["value"], good["value"]) == pytest.approx((0.4, 0.05))
+    # A rule with ten times too many false alarms may be used one time in ten only.
+    diluted, _ = g1.play(np.array([1]), detected, far * 10, known, 0.01)
+    assert diluted["value"] == pytest.approx(0.5 * (1 - 0.1 * 0.9))
 
 
 def test_alarm_row_leaves_out_families_that_do_not_count():
